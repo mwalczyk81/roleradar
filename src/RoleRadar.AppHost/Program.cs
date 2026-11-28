@@ -26,7 +26,8 @@ var ownerSubject = Environment.GetEnvironmentVariable(AppHostSettings.OwnerSubje
 var identityDataDirectory = AppHostSettings.IdentityDataDirectory();
 Directory.CreateDirectory(identityDataDirectory);
 
-// MongoDB 9.0.4 as a single-node replica set (rs0), initialised by the Aspire MongoDB integration, on a throwaway volume.
+// MongoDB (AppHostSettings.MongoImageTag) as a single-node replica set (rs0), initialised by the Aspire MongoDB
+// integration, on a throwaway volume.
 // WithReplicaSet is marked experimental by the library (ASPIREMONGODB001). Standards first (Principle X): using it beats a
 // hand-rolled rs.initiate container, and the exact 13.6.5 pin means it cannot change under us. Only this call opts in.
 #pragma warning disable ASPIREMONGODB001

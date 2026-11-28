@@ -26,7 +26,7 @@ internal static class AppHostSettings
     // ---- MongoDB: the same shape as deploy/docker-compose.yml ----
 
     public const string MongoImage = "mongo";
-    public const string MongoImageTag = "9.0.4";
+    public const string MongoImageTag = "9.0.8";
     public const string ReplicaSetName = "rs0";
     public const string GlibcTunables = "glibc.pthread.rseq=1";
     public const string DatabaseName = "roleradar";
