@@ -103,14 +103,15 @@ public sealed class ODataIndexStartupTests : IAsyncLifetime
 
         // Same credentials as the container, but at an address where nothing is listening yet.
         var container = MongoUrl.Create(host.ContainerConnectionString);
-        var unreachable = new MongoUrlBuilder(container.ToString())
+        // Url, not ToString(): from MongoDB.Driver 3.14.1 ToString() redacts the credentials (CVE-2026-129936).
+        var unreachable = new MongoUrlBuilder(container.Url)
         {
             Server = new MongoServerAddress("127.0.0.1", port),
             DirectConnection = true,
             ServerSelectionTimeout = TimeSpan.FromSeconds(1.5),
             ConnectTimeout = TimeSpan.FromSeconds(1.5)
         };
-        host.ApiMongoConnectionString = unreachable.ToString();
+        host.ApiMongoConnectionString = unreachable.ToMongoUrl().Url;
         await host.StartApiAsync();
 
         // Mongo "comes up": a relay on that address forwards to the real container.
