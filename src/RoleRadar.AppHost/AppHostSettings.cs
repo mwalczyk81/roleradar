@@ -25,8 +25,13 @@ internal static class AppHostSettings
 
     // ---- MongoDB: the same shape as deploy/docker-compose.yml ----
 
+    /// <summary>
+    /// The one place that names the Mongo image tag (ADR 0040), relative to the AppHost project folder.
+    /// <see cref="ComposeMongoImage"/> reads the tag from it.
+    /// </summary>
+    public const string ComposeFilePath = "../../deploy/docker-compose.yml";
+
     public const string MongoImage = "mongo";
-    public const string MongoImageTag = "9.0.8";
     public const string ReplicaSetName = "rs0";
     public const string GlibcTunables = "glibc.pthread.rseq=1";
     public const string DatabaseName = "roleradar";

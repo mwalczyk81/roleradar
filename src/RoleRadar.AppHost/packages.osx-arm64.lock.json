@@ -134,6 +134,12 @@
         "resolved": "13.6.5",
         "contentHash": "k4M0Nz2lsqOft36GtjtEEZ5k7Itwd0pX5HTaFVEa9ig7K5WEH+Yzzjz4GCwBZNgwzSgemLTdP47GvQEh2nZtgw=="
       },
+      "YamlDotNet": {
+        "type": "Direct",
+        "requested": "[18.1.0, )",
+        "resolved": "18.1.0",
+        "contentHash": "5K+9KFg2TdTl7VXv88Qzi/0lqK6JFoNP3lRuImPYGRV7K/QYklDyTrj4+A+KAki1JsQi6qKY+hDyY7d6WRqjrw=="
+      },
       "Aspire.Hosting": {
         "type": "Transitive",
         "resolved": "13.6.5",
@@ -690,11 +696,6 @@
         "type": "Transitive",
         "resolved": "10.0.14",
         "contentHash": "lVqovhCt3HlZe7ONG5ydaj6BYwYI004gldVfMMkJl/lR5ueeCtWNpW4nejOX75sPmzm8vXCxB69GqwHaYCnyUQ=="
-      },
-      "YamlDotNet": {
-        "type": "Transitive",
-        "resolved": "18.1.0",
-        "contentHash": "5K+9KFg2TdTl7VXv88Qzi/0lqK6JFoNP3lRuImPYGRV7K/QYklDyTrj4+A+KAki1JsQi6qKY+hDyY7d6WRqjrw=="
       },
       "ZstdSharp.Port": {
         "type": "Transitive",

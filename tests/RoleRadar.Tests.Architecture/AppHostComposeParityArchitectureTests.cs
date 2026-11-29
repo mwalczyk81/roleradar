@@ -65,6 +65,7 @@ public sealed partial class AppHostComposeParityArchitectureTests
     [InlineData("Program.cs")]
     [InlineData("AppHostSettings.cs")]
     [InlineData("AppHostSafetyGuard.cs")]
+    [InlineData("ComposeMongoImage.cs")]
     [InlineData("Properties/launchSettings.json")]
     [InlineData("packages.lock.json")]
     public void Sentinel_TheAppHostFileExists(string file)
@@ -88,10 +89,43 @@ public sealed partial class AppHostComposeParityArchitectureTests
     // ---- MongoDB: image, replica set, GLIBC_TUNABLES, in-container port ----
 
     [Fact]
-    public void MongoImage_MatchesCompose()
+    public void MongoImageRepository_MatchesCompose()
     {
         var composeImage = ComposeScalar(ComposeBlock(Read("deploy", "docker-compose.yml"), "mongo"), "image");
-        Assert.Equal(composeImage, $"{Const(Settings, "MongoImage")}:{Const(Settings, "MongoImageTag")}");
+        Assert.StartsWith($"{Const(Settings, "MongoImage")}:", composeImage, StringComparison.Ordinal);
+    }
+
+    // ADR 0040: one source. A second copy of the tag is one Dependabot's docker-compose entry cannot move.
+    [Fact]
+    public void MongoImageTag_IsNamedOnlyByTheComposeFile()
+    {
+        var composeImage = ComposeScalar(ComposeBlock(Read("deploy", "docker-compose.yml"), "mongo"), "image");
+        var composeTag = composeImage[(composeImage.IndexOf(':', StringComparison.Ordinal) + 1)..];
+        var files = Directory.EnumerateFiles(AppHostDir, "*", SearchOption.AllDirectories)
+            .Where(f => !IsBuildOutputOrDependencyFolder(f) && !f.EndsWith(".lock.json", StringComparison.Ordinal))
+            .ToArray();
+        Assert.NotEmpty(files);
+
+        foreach (var file in files)
+        {
+            var text = File.ReadAllText(file);
+            Assert.DoesNotContain($"\"{composeTag}\"", text, StringComparison.Ordinal);
+            Assert.DoesNotMatch(@"mongo:\d", text);
+            Assert.DoesNotMatch(@"MongoImageTag\s*=|WithImageTag\(\s*""", text);
+        }
+    }
+
+    [Fact]
+    public void MongoImageTag_IsReadFromTheComposeFile_AndSetOnTheContainer()
+    {
+        var composePath = Path.GetFullPath(Path.Combine(AppHostDir, Const(Settings, "ComposeFilePath")));
+        Assert.Equal(Path.GetFullPath(Path.Combine(Root, "deploy", "docker-compose.yml")), composePath);
+
+        Assert.Contains(
+            "ComposeMongoImage.ReadTag(Path.Combine(builder.AppHostDirectory, AppHostSettings.ComposeFilePath))",
+            Program,
+            StringComparison.Ordinal);
+        Assert.Contains(".WithImageTag(mongoImageTag)", Program, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -369,7 +403,7 @@ public sealed partial class AppHostComposeParityArchitectureTests
     [Fact]
     public void AppHostCode_OutsideTheGuard_NeverNamesARealStackResource()
     {
-        foreach (var file in new[] { "Program.cs", "AppHostSettings.cs", "Properties/launchSettings.json" })
+        foreach (var file in new[] { "Program.cs", "AppHostSettings.cs", "ComposeMongoImage.cs", "Properties/launchSettings.json" })
         {
             var text = File.ReadAllText(AppHostFile(file));
             foreach (var forbidden in ForbiddenNames)
