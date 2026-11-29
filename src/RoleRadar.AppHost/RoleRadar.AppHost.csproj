@@ -38,5 +38,6 @@
     <PackageReference Include="Aspire.Hosting.AppHost" />
     <PackageReference Include="Aspire.Hosting.JavaScript" />
     <PackageReference Include="Aspire.Hosting.MongoDB" />
+    <PackageReference Include="YamlDotNet" />
   </ItemGroup>
 </Project>

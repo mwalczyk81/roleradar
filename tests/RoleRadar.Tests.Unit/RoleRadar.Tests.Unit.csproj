@@ -18,9 +18,10 @@
   <ItemGroup>
     <Compile Include="..\RoleRadar.Tests.Integration\Fixtures\FormatterLogCapture.cs" Link="Fixtures\FormatterLogCapture.cs" />
     <Compile Include="..\RoleRadar.Tests.Integration\Fixtures\TotpTestCodes.cs" Link="Fixtures\TotpTestCodes.cs" />
-    <!-- Gate 5 (feature 015): the AppHost's guard and settings are plain files with no Aspire dependency, linked as source so the guard is unit tested without referencing the AppHost project. -->
+    <!-- Gate 5 (feature 015): the AppHost's guard, settings and compose reader are plain files with no Aspire dependency, linked as source so they are unit tested without referencing the AppHost project. -->
     <Compile Include="..\..\src\RoleRadar.AppHost\AppHostSettings.cs" Link="LocalDevLoop\AppHostSettings.cs" />
     <Compile Include="..\..\src\RoleRadar.AppHost\AppHostSafetyGuard.cs" Link="LocalDevLoop\AppHostSafetyGuard.cs" />
+    <Compile Include="..\..\src\RoleRadar.AppHost\ComposeMongoImage.cs" Link="LocalDevLoop\ComposeMongoImage.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -36,5 +37,6 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="xunit.v3" />
+    <PackageReference Include="YamlDotNet" />
   </ItemGroup>
 </Project>
