@@ -52,6 +52,10 @@ jobs:
               - 'README.md'
               - 'docs/api/**'
               - 'specs/007-insights-dashboard/contracts/**'
+              # Architecture, Unit, Contract and Integration tests read these (compose files and Dockerfiles; the
+              # Testcontainers Mongo image comes from deploy/docker-compose.yml). A compose-only change used to skip them.
+              # web/tests/tooling/workflow-path-filters.test.ts guards this entry.
+              - 'deploy/**'
             web:
               - '.github/workflows/**'
               - '.editorconfig'

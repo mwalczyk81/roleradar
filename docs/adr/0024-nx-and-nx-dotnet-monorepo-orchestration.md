@@ -124,6 +124,8 @@ The GitHub Actions CI pipeline (`.github/workflows/ci.yml`) is structured to exe
      - `images`: `.github/workflows/**`, `.dockerignore`, `Dockerfile`, `deploy/**`, `src/**`, `web/**`
      - `contracts`: `contracts/**`
 
+   > **Note (2026-11-28)**: `deploy/**` was added to `backend`. .NET tests read every file under `deploy/` (compose files and Dockerfiles, and the Testcontainers Mongo image comes from `deploy/docker-compose.yml`), but `images` alone runs only the `DockerIgnoreCoverageTests` and the container lanes, so a compose-only Mongo tag bump merged green and broke `main`. A deploy-only change now also runs `windows-verify` and the full .NET suite. `web/tests/tooling/workflow-path-filters.test.ts` guards the entry; `ci.yml` is the current list of every filter.
+
 2. **`pre-commit` (Hygiene, Gitleaks, Zizmor & Action Pin Verification)**:
    - Runner: `ubuntu-24.04`
    - **Unconditional**: Executes on all pushes and pull requests regardless of changed paths.
