@@ -9,8 +9,11 @@ on:
     - cron: '0 6 * * 1'
   workflow_dispatch:
 
+# Only the runs of one pull request share a group. Every other run (a push to main, the schedule, a manual run) gets a
+# group of its own: the path filter on a push sees only that push, so a cancelled or replaced main run leaves its files
+# untested. cancel-in-progress: false would not be enough, because a newer run still replaces a pending one.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 
 permissions:
@@ -56,6 +59,21 @@ jobs:
               # Testcontainers Mongo image comes from deploy/docker-compose.yml). A compose-only change used to skip them.
               # web/tests/tooling/workflow-path-filters.test.ts guards this entry.
               - 'deploy/**'
+              # ScriptPortabilityTests and LayeringAndAppendOnlyArchitectureTests read these.
+              - '.github/dependabot.yml'
+              - '.markdownlint-cli2.yaml'
+              # Documents the .NET tests read, named one by one so that other docs changes skip the .NET suite.
+              - 'docs/demo.md'
+              - 'docs/images/manifest.json'
+              - 'docs/adr/0049-local-observability-apphost-and-dashboard.md'
+              - 'docs/adr/0053-aspire-13-6-5-security-fix-release-age-waiver.md'
+              - 'specs/001-memory-replacement/contracts/mcp-tools.md'
+              - 'specs/002-job-search-tracking/contracts/mcp-tools.md'
+              - 'specs/015-observability/contracts/local-dev-loop.md'
+              - 'specs/015-observability/plan.md'
+              - 'specs/015-observability/quickstart.md'
+              - 'specs/015-observability/research.md'
+              - 'specs/015-observability/tasks.md'
             web:
               - '.github/workflows/**'
               - '.editorconfig'
@@ -75,6 +93,8 @@ jobs:
               - 'SECURITY.md'
               - 'CHANGELOG.md'
               - 'docs/**'
+              # web/tests/tooling/compose-logging.test.ts parses the compose files.
+              - 'deploy/**'
             images:
               - '.github/workflows/**'
               - '.dockerignore'
@@ -259,9 +279,10 @@ jobs:
       - name: Build solution
         run: dotnet build RoleRadar.sln -c Release --no-restore -warnaserror
 
-      - name: Run DockerIgnore coverage unit tests
+      # These read .dockerignore, the root Dockerfile or web/ sources, which match `images` but not `backend`.
+      - name: Run the unit tests that read image and web files
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.images == 'true'
-        run: dotnet test tests/RoleRadar.Tests.Unit -c Release --no-build --filter "FullyQualifiedName~DockerIgnoreCoverageTests"
+        run: dotnet test tests/RoleRadar.Tests.Unit -c Release --no-build --filter "FullyQualifiedName~DockerIgnoreCoverageTests|FullyQualifiedName~DemoAbsentFromDefaultsTests|FullyQualifiedName~DemoEnvironmentParityTests|FullyQualifiedName~NoCustomCorrelationTests"
 
       - name: Verify OpenAPI and TypeScript client contract have zero drift
         run: |

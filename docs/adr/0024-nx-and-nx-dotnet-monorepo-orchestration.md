@@ -125,6 +125,14 @@ The GitHub Actions CI pipeline (`.github/workflows/ci.yml`) is structured to exe
      - `contracts`: `contracts/**`
 
    > **Note (2026-11-28)**: `deploy/**` was added to `backend`. .NET tests read every file under `deploy/` (compose files and Dockerfiles, and the Testcontainers Mongo image comes from `deploy/docker-compose.yml`), but `images` alone runs only the `DockerIgnoreCoverageTests` and the container lanes, so a compose-only Mongo tag bump merged green and broke `main`. A deploy-only change now also runs `windows-verify` and the full .NET suite. `web/tests/tooling/workflow-path-filters.test.ts` guards the entry; `ci.yml` is the current list of every filter.
+   >
+   > **Note (2026-11-28, hidden failures on `main`)**:
+   >
+   > - **Concurrency.** Only the runs of one pull request now share a group (`github.event.pull_request.number || github.run_id`, the fallback pattern in GitHub's concurrency documentation). Pushes to `main` used to cancel each other, and a path filter on a push sees only that push, so the files of a cancelled run were never tested: of the five merges between 21:48 and 21:51 UTC on 2026-11-28, four runs were cancelled. Cancelling only pull requests was not enough, because GitHub by default also replaces a pending run when a newer one joins its group. `queue: max` would keep them, one at a time, but cannot be combined with `cancel-in-progress: true`.
+   > - **Cost of that choice.** Runs for `main` can now overlap. `metrics-and-pages` still shares the `pages-publish` group, so an older run that finishes last can publish its coverage report, badge and Allure history over a newer one, and a third publish waiting in that group replaces the second, which then shows as cancelled.
+   > - **Paths.** `.github/dependabot.yml` and `.markdownlint-cli2.yaml` were added to `backend`, and `deploy/**` to `web` (`compose-logging.test.ts` reads the compose files). The step `Run DockerIgnore coverage unit tests` is now `Run the unit tests that read image and web files` and also runs `DemoAbsentFromDefaultsTests`, `DemoEnvironmentParityTests` and `NoCustomCorrelationTests`: the root `Dockerfile` and `web/` match `images`, so this covers them without the full suite.
+   > - **Documents.** The files under `docs/` and `specs/` that .NET tests read are named one by one in `backend`, so a change to one of them now runs `windows-verify`, the full .NET suite and the real-stack journey, while other documentation changes still skip the .NET suite. A separate small job for only those test classes was not worth its upkeep: two of the 108 commits on `main` from 2026-09-01 to 2026-11-28 would have gained a run.
+   > - **Still open.** Some web tests read files outside the `web` filter, and `DemoAbsentFromDefaultsTests` also scans every committed text file, which no path filter can express.
 
 2. **`pre-commit` (Hygiene, Gitleaks, Zizmor & Action Pin Verification)**:
    - Runner: `ubuntu-24.04`
