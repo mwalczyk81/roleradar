@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Stage 1: Build RoleRadar.Identity
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff AS build
 WORKDIR /src
 
 # Copy project files and restore with locked dependencies
@@ -24,7 +24,7 @@ RUN dotnet publish src/RoleRadar.Identity/RoleRadar.Identity.csproj -c Release -
 
 # Stage 2: Hardened Chiseled Runtime (roleradar-identity)
 # IMPORTANT (ADR-0016): This image bundles Duende IdentityServer Community Edition and MUST NEVER be published to an external registry.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled@sha256:bcdfe6b8e923ad3d05f01dfa805ab97c99d742823ce030856002a6db38122712 AS identity
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled@sha256:9ff147edbb811d8943cef69d05ede5b54f1420e90e3485e2a09150b7ebc0a832 AS identity
 WORKDIR /app
 COPY --from=build --chown=1654:1654 /empty-identity-data /data/identity
 COPY --from=build --chown=1654:1654 /app/identity /app
