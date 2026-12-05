@@ -1,0 +1,1 @@
+{"id":"c03ab0ad4c627b7cc0b83865178f669f.d41d8cd98f00b204e9800998ecf8427e","fullName":"tests/unit/server-trace.test.ts.server.ts trace context and request records &gt; ignores an inbound X-Correlation-ID","name":"server.ts trace context and request records &gt; ignores an inbound X-Correlation-ID","status":"passed","testResultsByEnv":{"default":"add1a2760c01f13ec5bc4c80d78766d7"}}

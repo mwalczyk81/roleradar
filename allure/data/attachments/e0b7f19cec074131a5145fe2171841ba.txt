@@ -1,0 +1,14 @@
+2026-12-05T10:32:17.386Z info web [9d1777f6bd80a64caca67118c93125b0] GET /not-authorized responded 200 method=GET path=/not-authorized status=200 durationMs=9.764
+2026-12-05T10:32:17.420Z info web [76a206c5f2ddde582213bf4c1b8ca596] GET /assets/tokens-DXOBllYG.css responded 200 method=GET path=/assets/tokens-DXOBllYG.css status=200 durationMs=4.237
+2026-12-05T10:32:17.421Z info web [3594c16e0c912e55fd121b883e6b059f] GET /assets/bundle-DDsKLIgq.css responded 200 method=GET path=/assets/bundle-DDsKLIgq.css status=200 durationMs=2.545
+2026-12-05T10:32:17.422Z info web [165673ff26a1129bfa6ddb95ff848846] GET /assets/app-Bs9iUZ2J.css responded 200 method=GET path=/assets/app-Bs9iUZ2J.css status=200 durationMs=3.259
+2026-12-05T10:32:17.451Z info web [370eb4d0243ae72ba32047606568cdc4] GET /assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2 responded 200 method=GET path=/assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2 status=200 durationMs=4.94
+2026-12-05T10:32:17.522Z info web [a7bb9a51250573813e45d979ae28e96a] GET /assets/rolldown-runtime-XKyaHtl9.js responded 200 method=GET path=/assets/rolldown-runtime-XKyaHtl9.js status=200 durationMs=6.635
+2026-12-05T10:32:17.527Z info web [f6496489f213ad280e5dcc1427fb73b7] GET /assets/chunk-YDNE64FV-Re9voZJu.js responded 200 method=GET path=/assets/chunk-YDNE64FV-Re9voZJu.js status=200 durationMs=11.337
+2026-12-05T10:32:17.530Z info web [7a91a78b595b31ce3942583582c1f9c5] GET /assets/entry.client-DB4XKlEh.js responded 200 method=GET path=/assets/entry.client-DB4XKlEh.js status=200 durationMs=15.23
+2026-12-05T10:32:17.533Z info web [b835d987a4f278ea39e8744a9f179004] GET /assets/use-theme-CjlEQcnJ.js responded 200 method=GET path=/assets/use-theme-CjlEQcnJ.js status=200 durationMs=9.789
+2026-12-05T10:32:17.533Z info web [bd1a0746f52d122bf46c257865dd22c9] GET /assets/jsx-runtime-LKYXHABd.js responded 200 method=GET path=/assets/jsx-runtime-LKYXHABd.js status=200 durationMs=9.458
+2026-12-05T10:32:17.533Z info web [45f39656eb57e4a9d851c6edaddeb73d] GET /assets/root-MTs-enu1.js responded 200 method=GET path=/assets/root-MTs-enu1.js status=200 durationMs=9.273
+2026-12-05T10:32:17.534Z info web [edff961b0918ebadd68f6a64cb92765f] GET /assets/ui-Dvw0lX1q.js responded 200 method=GET path=/assets/ui-Dvw0lX1q.js status=200 durationMs=6.059
+2026-12-05T10:32:17.535Z info web [c44787c6ce4737cdbb62d362d9d3a959] GET /assets/not-authorized-B2nI6P0u.js responded 200 method=GET path=/assets/not-authorized-B2nI6P0u.js status=200 durationMs=5.972
+2026-12-05T10:32:17.535Z info web [b7e5024c0f973a866c9111a96d54d01c] GET /assets/createLucideIcon-Cfp9Dxpx.js responded 200 method=GET path=/assets/createLucideIcon-Cfp9Dxpx.js status=200 durationMs=2.764

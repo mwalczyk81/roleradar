@@ -1,0 +1,12 @@
+2026-12-05T10:23:51.803Z info web [39fe01b097a96f2afdbfb6a7081014c4] GET /auth/logout responded 200 method=GET path=/auth/logout status=200 durationMs=6.8
+2026-12-05T10:23:51.828Z info web [c15ba9d6574a2a7e0d49ab36b78c5fdb] GET /assets/entry.client-DB4XKlEh.js responded 200 method=GET path=/assets/entry.client-DB4XKlEh.js status=200 durationMs=9.876
+2026-12-05T10:23:51.831Z info web [a5adbbbaca8833b7eb41cf0811edce60] GET /assets/tokens-DXOBllYG.css responded 200 method=GET path=/assets/tokens-DXOBllYG.css status=200 durationMs=7.892
+2026-12-05T10:23:51.831Z info web [b07e2b15092217112d365b28b484baf3] GET /assets/bundle-DDsKLIgq.css responded 200 method=GET path=/assets/bundle-DDsKLIgq.css status=200 durationMs=7.674
+2026-12-05T10:23:51.834Z info web [f1e9d1363c5e559a00a5459ada5ad1cd] GET /assets/app-Bs9iUZ2J.css responded 200 method=GET path=/assets/app-Bs9iUZ2J.css status=200 durationMs=7.998
+2026-12-05T10:23:51.836Z info web [c809564fdcfd32b5c9717fbb1573aa01] GET /assets/rolldown-runtime-XKyaHtl9.js responded 200 method=GET path=/assets/rolldown-runtime-XKyaHtl9.js status=200 durationMs=7.945
+2026-12-05T10:23:51.838Z info web [3b22453c69fda467d136c1070edb856c] GET /assets/jsx-runtime-LKYXHABd.js responded 200 method=GET path=/assets/jsx-runtime-LKYXHABd.js status=200 durationMs=7.428
+2026-12-05T10:23:51.839Z info web [5faa3f48c3fcaac33002b1581a9181d2] GET /assets/chunk-YDNE64FV-Re9voZJu.js responded 200 method=GET path=/assets/chunk-YDNE64FV-Re9voZJu.js status=200 durationMs=9.086
+2026-12-05T10:23:51.839Z info web [f2794dc18001288d6ecce6397981732e] GET /assets/root-MTs-enu1.js responded 200 method=GET path=/assets/root-MTs-enu1.js status=200 durationMs=6.329
+2026-12-05T10:23:51.839Z info web [2ee19e843397eb5ecdea25a1b0535e9c] GET /assets/use-theme-CjlEQcnJ.js responded 200 method=GET path=/assets/use-theme-CjlEQcnJ.js status=200 durationMs=6.178
+2026-12-05T10:23:51.840Z info web [2a358b61cff42ecdb38d96ac54503c50] GET /assets/auth.logout-tg0WFGSy.js responded 200 method=GET path=/assets/auth.logout-tg0WFGSy.js status=200 durationMs=4.79
+2026-12-05T10:23:51.900Z info web [be7b7db57371422f5027d73a8d60135c] GET /__manifest responded 200 method=GET path=/__manifest status=200 durationMs=1.545

@@ -1,0 +1,11 @@
+2026-12-05T10:19:35.017Z info web [29e6f2f12fccd7cd0392b80bd1a241fb] GET /auth/callback responded 200 method=GET path=/auth/callback status=200 durationMs=9.103
+2026-12-05T10:19:35.043Z info web [ee8af277669e8cecfdd4aeeb41adb5b5] GET /assets/entry.client-DB4XKlEh.js responded 200 method=GET path=/assets/entry.client-DB4XKlEh.js status=200 durationMs=12.421
+2026-12-05T10:19:35.047Z info web [196c6407bd38ef2b74f519a1f9953660] GET /assets/tokens-DXOBllYG.css responded 200 method=GET path=/assets/tokens-DXOBllYG.css status=200 durationMs=8.557
+2026-12-05T10:19:35.048Z info web [c4fa5bac8f346b5adc185f2fd4211b0e] GET /assets/bundle-DDsKLIgq.css responded 200 method=GET path=/assets/bundle-DDsKLIgq.css status=200 durationMs=8.752
+2026-12-05T10:19:35.051Z info web [11cde2e784317656beb1565631ec7616] GET /assets/app-Bs9iUZ2J.css responded 200 method=GET path=/assets/app-Bs9iUZ2J.css status=200 durationMs=9.586
+2026-12-05T10:19:35.054Z info web [cb7fd93b1e15a0da78c8535b56e7f860] GET /assets/jsx-runtime-LKYXHABd.js responded 200 method=GET path=/assets/jsx-runtime-LKYXHABd.js status=200 durationMs=9.173
+2026-12-05T10:19:35.054Z info web [6173bb138730efb878f2533d56281353] GET /assets/rolldown-runtime-XKyaHtl9.js responded 200 method=GET path=/assets/rolldown-runtime-XKyaHtl9.js status=200 durationMs=8.65
+2026-12-05T10:19:35.055Z info web [479bad6b3485188d984ed3d6c4b1dad0] GET /assets/chunk-YDNE64FV-Re9voZJu.js responded 200 method=GET path=/assets/chunk-YDNE64FV-Re9voZJu.js status=200 durationMs=9.074
+2026-12-05T10:19:35.056Z info web [6b8175f742dd4b998f8fa54d41b4e919] GET /assets/root-MTs-enu1.js responded 200 method=GET path=/assets/root-MTs-enu1.js status=200 durationMs=6.589
+2026-12-05T10:19:35.057Z info web [b9b38c1486c3f041676adab03de37bb8] GET /assets/use-theme-CjlEQcnJ.js responded 200 method=GET path=/assets/use-theme-CjlEQcnJ.js status=200 durationMs=6.408
+2026-12-05T10:19:35.058Z info web [e23a8c30b838f4fe63427272f704a858] GET /assets/auth.callback-BqyhJOA1.js responded 200 method=GET path=/assets/auth.callback-BqyhJOA1.js status=200 durationMs=4.496

@@ -1,0 +1,3 @@
+&lt;&lt;&lt; Test output &gt;&gt;&gt;
+
+BENCH Postings     | default list                               | median     4.5 ms | max     5.2 ms | n=9 | /odata/Postings
