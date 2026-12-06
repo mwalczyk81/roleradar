@@ -1,0 +1,1 @@
+2026-12-06T10:03:07.434Z info web [640afb3000ddd2b03207acadf58d338e] GET /postings responded 200 method=GET path=/postings status=200 durationMs=8.825

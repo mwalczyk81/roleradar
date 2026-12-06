@@ -1,0 +1,1 @@
+2026-12-06T09:59:54.056Z info web [9e4bded33a76aec49cdf2271ba91dc38] GET /favicon.ico responded 200 method=GET path=/favicon.ico status=200 durationMs=1.879

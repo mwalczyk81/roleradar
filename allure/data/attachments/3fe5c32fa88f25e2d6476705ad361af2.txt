@@ -1,0 +1,3 @@
+&lt;&lt;&lt; Test output &gt;&gt;&gt;
+
+BENCH Notes        | notes list (default, no content)           | median    30.3 ms | max    35.2 ms | n=9 | /odata/Notes

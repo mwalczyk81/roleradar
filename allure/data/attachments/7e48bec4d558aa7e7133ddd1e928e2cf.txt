@@ -1,0 +1,3 @@
+&lt;&lt;&lt; Test output &gt;&gt;&gt;
+
+BENCH SearchRuns   | default (runDate desc)                     | median     7.0 ms | max     8.4 ms | n=9 | /odata/SearchRuns
