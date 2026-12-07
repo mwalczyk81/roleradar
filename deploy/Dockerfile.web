@@ -27,6 +27,12 @@ ENV NODE_ENV=production
 ENV PORT=5003
 ENV ROLERADAR_LOG_FORMAT=json
 
+# The runtime only runs node. The base image's bundled npm and corepack carry
+# their own dependency tree (CVE-2026-137199 in npm's cross-spawn 7.0.6), so
+# drop them rather than wait for an upstream image that patches them.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+  /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
+
 USER node
 
 COPY --chown=node:node --from=build /prod/web /app
