@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Stage 1: Build RoleRadar.Api
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff AS build
 WORKDIR /src
 
 # Copy project files and restore with locked dependencies
@@ -29,7 +29,7 @@ RUN dotnet publish src/RoleRadar.Api/RoleRadar.Api.csproj -c Release --no-restor
 # or private CA certificate for outbound OIDC backchannel HTTPS calls (e.g., https://identity:5001),
 # mount the PEM certificate (whose SAN includes DNS:identity) read-only into the container
 # (e.g., /https/dev-cert.crt) and set SSL_CERT_FILE=/https/dev-cert.crt.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled@sha256:bcdfe6b8e923ad3d05f01dfa805ab97c99d742823ce030856002a6db38122712 AS api
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled@sha256:9ff147edbb811d8943cef69d05ede5b54f1420e90e3485e2a09150b7ebc0a832 AS api
 WORKDIR /app
 COPY --from=build --chown=1654:1654 /app/api /app
 USER 1654:1654
