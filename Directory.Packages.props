@@ -6,10 +6,20 @@
 
   <ItemGroup>
     <!-- Runtime / Host / Persistence / Crypto Dependencies -->
-    <!-- Local dev loop (feature 015 Gate 5, ADR 0049). 13.6.5 is the vendor fix for GHSA-f7vh-h5g3-7jrh (High, < 13.6.5); the owner waived the 14-day release-age rule on 2026-11-11 (ADR 0053). Never suppress NuGet audit warnings. -->
-    <PackageVersion Include="Aspire.Hosting.AppHost" Version="13.6.5" />
-    <PackageVersion Include="Aspire.Hosting.JavaScript" Version="13.6.5" />
-    <PackageVersion Include="Aspire.Hosting.MongoDB" Version="13.6.5" />
+    <!-- Local dev loop (feature 015 Gate 5, ADR 0049). One exact Aspire release for every package below (ADR 0054); it must stay at or above the GHSA-f7vh-h5g3-7jrh fix recorded in ADR 0053. Never suppress NuGet audit warnings. -->
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
+    <!-- The Dashboard and the orchestrator (DCP) for the restoring machine, see RoleRadar.AppHost.csproj. One pair per platform CI builds on. -->
+    <PackageVersion Include="Aspire.Dashboard.Sdk.linux-arm64" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Dashboard.Sdk.linux-x64" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Dashboard.Sdk.osx-arm64" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Dashboard.Sdk.win-x64" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.Orchestration.linux-arm64" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.Orchestration.linux-x64" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.Orchestration.osx-arm64" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.Orchestration.win-x64" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.JavaScript" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.MongoDB" Version="17.0.0" />
     <!-- The AppHost reads its Mongo tag from deploy/docker-compose.yml with this (ADR 0040). Same version Aspire.Hosting already brings in. -->
     <PackageVersion Include="YamlDotNet" Version="18.1.0" />
     <PackageVersion Include="Duende.IdentityServer" Version="8.0.11" />

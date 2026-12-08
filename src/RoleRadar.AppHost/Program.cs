@@ -29,7 +29,7 @@ Directory.CreateDirectory(identityDataDirectory);
 // MongoDB (the tag deploy/docker-compose.yml names, ADR 0040) as a single-node replica set (rs0), initialised by the
 // Aspire MongoDB integration, on a throwaway volume.
 // WithReplicaSet is marked experimental by the library (ASPIREMONGODB001). Standards first (Principle X): using it beats a
-// hand-rolled rs.initiate container, and the exact 13.6.5 pin means it cannot change under us. Only this call opts in.
+// hand-rolled rs.initiate container, and the exact Aspire pin means it cannot change under us. Only this call opts in.
 #pragma warning disable ASPIREMONGODB001
 // The fixed fictional password keeps the kept data volume and the root user in sync across stop and start.
 var mongoPassword = builder.AddParameter(AppHostSettings.MongoPasswordParameterName, AppHostSettings.MongoPassword, secret: true);
@@ -45,7 +45,7 @@ var mongo = builder.AddMongoDB(AppHostSettings.MongoResourceName, port: AppHostS
 
 // Aspire starts a project without a launch profile as Production. Development is what lets the API accept the loopback http
 // authority (its RequireHttpsMetadata is on outside Development) and what the Duende licence message allows.
-var identity = builder.AddProject<Projects.RoleRadar_Identity>(AppHostSettings.IdentityResourceName)
+var identity = builder.AddDotnetProject(AppHostSettings.IdentityResourceName, "../RoleRadar.Identity/RoleRadar.Identity.csproj")
     .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
     .WithHttpEndpoint(port: AppHostSettings.IdentityHostPort, isProxied: false)
     .WithHttpHealthCheck("/health/ready")
@@ -57,7 +57,7 @@ var identity = builder.AddProject<Projects.RoleRadar_Identity>(AppHostSettings.I
     .WithEnvironment("ROLERADAR_HEADLESS_CLIENT_SECRET", headlessClientSecret)
     .WithEnvironment("ROLERADAR_HEADLESS_ALLOWED_SUBJECT", AppHostSettings.HeadlessSubject);
 
-var api = builder.AddProject<Projects.RoleRadar_Api>(AppHostSettings.ApiResourceName)
+var api = builder.AddDotnetProject(AppHostSettings.ApiResourceName, "../RoleRadar.Api/RoleRadar.Api.csproj")
     .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
     .WithHttpEndpoint(port: AppHostSettings.ApiHostPort, isProxied: false)
     .WithHttpHealthCheck("/health/ready")

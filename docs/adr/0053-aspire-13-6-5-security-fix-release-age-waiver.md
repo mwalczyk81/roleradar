@@ -1,6 +1,6 @@
 # ADR 0053: Aspire 13.6.5 Security Fix and the Release-Age Waiver
 
-- **Status**: Accepted
+- **Status**: Accepted (the `13.6.5` pins are superseded by [ADR-0054](./0054-aspire-17-apphost-migration.md); the advisory record stands)
 - **Date**: 2026-11-12
 - **Feature**: `015-observability` (Gate 5, backlog RR-71)
 - **Decided by**: Matt (the owner), 2026-11-11

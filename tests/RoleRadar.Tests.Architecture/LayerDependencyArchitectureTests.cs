@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using NetArchTest.Rules;
 using Xunit;
@@ -180,18 +181,29 @@ public sealed class LayerDependencyArchitectureTests
     }
 
     [Fact]
-    public void AppHost_MayReferenceOnlyTheApiAndIdentityHostProjects()
+    public void AppHost_ReferencesNoProject_AndStartsOnlyTheApiAndIdentityHostsByPath()
     {
+        // Aspire 17 (ADR 0054): the AppHost starts .NET hosts with AddDotnetProject(name, path), not through a
+        // ProjectReference, so it compiles against none of them. The only .NET hosts it starts are the API and Identity.
         var repoRoot = LocateRepositoryRoot();
         var csproj = AppHostCsproj(repoRoot);
         Assert.True(File.Exists(csproj), $"Expected {csproj}");
+        Assert.Empty(XDocument.Load(csproj).Descendants("ProjectReference"));
 
-        var references = XDocument.Load(csproj).Descendants("ProjectReference")
-            .Select(e => Path.GetFileNameWithoutExtension(((string?)e.Attribute("Include") ?? string.Empty).Replace('\\', '/')))
-            .OrderBy(n => n, StringComparer.Ordinal)
+        var appHostDir = Path.GetDirectoryName(csproj)!;
+        var program = File.ReadAllText(Path.Combine(appHostDir, "Program.cs"));
+        var started = Regex.Matches(program, @"AddDotnetProject\([^,]+,\s*""([^""]+)""\)")
+            .Select(m => m.Groups[1].Value)
+            .OrderBy(p => p, StringComparer.Ordinal)
             .ToArray();
 
-        Assert.Equal(["RoleRadar.Api", "RoleRadar.Identity"], references);
+        Assert.Equal(["../RoleRadar.Api/RoleRadar.Api.csproj", "../RoleRadar.Identity/RoleRadar.Identity.csproj"], started);
+        foreach (var path in started)
+        {
+            Assert.True(File.Exists(Path.GetFullPath(Path.Combine(appHostDir, path))), $"AddDotnetProject path {path} does not exist.");
+        }
+
+        Assert.DoesNotContain("AddProject<", program, StringComparison.Ordinal);
     }
 
     [Fact]
