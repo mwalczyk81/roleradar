@@ -4,6 +4,14 @@ All notable changes to RoleRadar are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
+### Changed
+
+- **Aspire 17 for the local dev loop.** The AppHost moves to Aspire 17.0.0 as a plain SDK project that starts Identity and the API with `AddDotnetProject`. The Dashboard and the orchestrator stay on pinned per-platform packages, and `dotnet run` no longer hands off to the Aspire CLI (ADR 0054).
+
+### Fixed
+
+- **Web image scan.** The web container no longer ships the base image's npm, which carried a critical `cross-spawn` advisory (#139).
+
 ## [0.1.0] - 2026-11-12
 
 The first release. Entries are grouped by capability; the specs and pull requests carry the detail.

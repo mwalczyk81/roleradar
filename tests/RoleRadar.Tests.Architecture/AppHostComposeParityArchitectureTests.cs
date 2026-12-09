@@ -2,6 +2,7 @@ namespace RoleRadar.Tests.Architecture;
 
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
 using Xunit;
 
 /// <summary>
@@ -17,6 +18,13 @@ public sealed partial class AppHostComposeParityArchitectureTests
     // The one approved dashboard reference (ADR 0053): 13.6.5 manifest-list digest, verified against the MCR registry.
     private const string ApprovedDashboardReference =
         "mcr.microsoft.com/dotnet/aspire-dashboard:13.6.5@sha256:e69a221d6d4ce3ee9bd74b9474c073dd154ef8df7eaa535c2f50f4a554adce54";
+
+    // The exact Aspire release (ADR 0054). Bump it here, in Directory.Packages.props and in the AppHost lock files together.
+    private const string AspireVersion = "17.0.0";
+
+    private static readonly string[] AspireHostingPackages = ["Aspire.Hosting.AppHost", "Aspire.Hosting.Dotnet", "Aspire.Hosting.MongoDB", "Aspire.Hosting.JavaScript"];
+
+    private static readonly string[] AppHostLockFilePlatforms = ["linux-arm64", "linux-x64", "osx-arm64", "win-x64"];
 
     private const string StaleDashboardDigest = "23411f715be2476da0b2c0ad110039237de657c6cae31bf5c587d12a26c11230";
 
@@ -296,10 +304,12 @@ public sealed partial class AppHostComposeParityArchitectureTests
     }
 
     [Fact]
-    public void TheAspireSdk_IsPinnedInGlobalJson_AtTheWaivedSecurityFix()
+    public void TheRetiredAspireSdk_IsNotUsed_AndTheAppHostIsAPlainSdkProject()
     {
+        // Aspire 17 retired Aspire.AppHost.Sdk (ASPIRE012, ADR 0054): no msbuild-sdks pin, a Microsoft.NET.Sdk project.
         using var document = JsonDocument.Parse(Read("global.json"));
-        Assert.Equal("13.6.5", document.RootElement.GetProperty("msbuild-sdks").GetProperty("Aspire.AppHost.Sdk").GetString());
+        Assert.False(document.RootElement.TryGetProperty("msbuild-sdks", out _), "global.json must not pin an MSBuild SDK.");
+        Assert.Equal("Microsoft.NET.Sdk", (string?)XDocument.Load(AppHostFile("RoleRadar.AppHost.csproj")).Root?.Attribute("Sdk"));
     }
 
     [Fact]
@@ -325,15 +335,47 @@ public sealed partial class AppHostComposeParityArchitectureTests
     // ---- pins: Aspire packages, dashboard reference, audit ----
 
     [Fact]
-    public void AspirePackages_ArePinnedExactlyAtTheWaivedSecurityFix()
+    public void AspirePackages_ArePinnedExactly_WithTheDashboardAndOrchestratorForEveryCiPlatform()
     {
+        // ADR 0054: one exact Aspire version for the hosting packages and for the Dashboard and DCP packages that keep
+        // Aspire 17's CLI-bundle download out of the build. Every platform with an AppHost lock file has its pair.
         var props = Read("Directory.Packages.props");
-        foreach (var package in new[] { "Aspire.Hosting.AppHost", "Aspire.Hosting.MongoDB", "Aspire.Hosting.JavaScript" })
+        var rids = AppHostLockFilePlatforms;
+        var packages = AspireHostingPackages
+            .Concat(rids.Select(rid => $"Aspire.Dashboard.Sdk.{rid}"))
+            .Concat(rids.Select(rid => $"Aspire.Hosting.Orchestration.{rid}"));
+        foreach (var package in packages)
         {
-            Assert.Contains($"<PackageVersion Include=\"{package}\" Version=\"13.6.5\" />", props, StringComparison.Ordinal);
+            Assert.Contains($"<PackageVersion Include=\"{package}\" Version=\"{AspireVersion}\" />", props, StringComparison.Ordinal);
         }
 
         Assert.DoesNotContain("13.6.4", props, StringComparison.Ordinal);
+        Assert.DoesNotContain("13.6.5", props, StringComparison.Ordinal);
+
+        var csproj = File.ReadAllText(AppHostFile("RoleRadar.AppHost.csproj"));
+        Assert.Contains("<PackageReference Include=\"Aspire.Dashboard.Sdk.$(_AppHostOs)-$(_AppHostArch)\" />", csproj, StringComparison.Ordinal);
+        Assert.Contains("<PackageReference Include=\"Aspire.Hosting.Orchestration.$(_AppHostOs)-$(_AppHostArch)\" />", csproj, StringComparison.Ordinal);
+        Assert.DoesNotContain("AspireUseCliBundle", csproj, StringComparison.Ordinal);
+
+        // "dotnet run" must start the AppHost itself, not hand it to the Aspire CLI and its own bundle (ADR 0054).
+        Assert.Contains("<ASPIRE_SUPPRESS_CLI_RUN_HOOK>true</ASPIRE_SUPPRESS_CLI_RUN_HOOK>", csproj, StringComparison.Ordinal);
+
+        foreach (var rid in rids)
+        {
+            var lockFile = File.ReadAllText(AppHostFile(rid == "win-x64" ? "packages.lock.json" : $"packages.{rid}.lock.json"));
+            Assert.Contains($"\"Aspire.Dashboard.Sdk.{rid}\"", lockFile, StringComparison.Ordinal);
+            Assert.Contains($"\"Aspire.Hosting.Orchestration.{rid}\"", lockFile, StringComparison.Ordinal);
+        }
+    }
+
+    [Fact]
+    public void Adr0054_RecordsTheAspire17Migration()
+    {
+        var adr54 = Read("docs", "adr", "0054-aspire-17-apphost-migration.md");
+        foreach (var fact in new[] { "ASPIRE012", "ASPIRE013", "AddDotnetProject", "Aspire.Hosting.Orchestration", "ASPIRE_SUPPRESS_CLI_RUN_HOOK", AspireVersion })
+        {
+            Assert.Contains(fact, adr54, StringComparison.Ordinal);
+        }
     }
 
     [Fact]
