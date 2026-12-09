@@ -1,0 +1,21 @@
+2026-12-09T14:27:15.056Z info web [53a8130671270828964437699feec8f1] GET /postings responded 200 method=GET path=/postings status=200 durationMs=8.413
+2026-12-09T14:27:15.071Z info web [c953b2896d8668975bc16bfe7c9bb295] GET /assets/entry.client-D33-cxBF.js responded 200 method=GET path=/assets/entry.client-D33-cxBF.js status=200 durationMs=4.333
+2026-12-09T14:27:15.075Z info web [b059f4f51be296f66879e9872be23cb0] GET /assets/rolldown-runtime-BLXQ4ufn.js responded 200 method=GET path=/assets/rolldown-runtime-BLXQ4ufn.js status=200 durationMs=3.481
+2026-12-09T14:27:15.076Z info web [fb768d6ce4548276891edd2cf403c332] GET /assets/tokens-DXOBllYG.css responded 200 method=GET path=/assets/tokens-DXOBllYG.css status=200 durationMs=3.447
+2026-12-09T14:27:15.077Z info web [7f1e0543c73da8d3ed59bcaa83f36153] GET /assets/root-BPJZEq0G.js responded 200 method=GET path=/assets/root-BPJZEq0G.js status=200 durationMs=3.313
+2026-12-09T14:27:15.077Z info web [e4da3c99a2d2458a9c51f7b4682536ad] GET /assets/jsx-runtime-DsDUoChv.js responded 200 method=GET path=/assets/jsx-runtime-DsDUoChv.js status=200 durationMs=3.21
+2026-12-09T14:27:15.077Z info web [209ea001f69fd459aacf3ef9c14c453a] GET /assets/chunk-Z7SQORRT-wimH1EVV.js responded 200 method=GET path=/assets/chunk-Z7SQORRT-wimH1EVV.js status=200 durationMs=4.565
+2026-12-09T14:27:15.079Z info web [d896049cccc9b5157b9750dff40c3486] GET /assets/bundle-DDsKLIgq.css responded 200 method=GET path=/assets/bundle-DDsKLIgq.css status=200 durationMs=5.2
+2026-12-09T14:27:15.082Z info web [359ff388f1b15f93f2d4fc6dc3f77781] GET /assets/app-Bs9iUZ2J.css responded 200 method=GET path=/assets/app-Bs9iUZ2J.css status=200 durationMs=5.971
+2026-12-09T14:27:15.083Z info web [a936b58161d531995376893729816a36] GET /assets/postings._index-DoEpxZi-.js responded 200 method=GET path=/assets/postings._index-DoEpxZi-.js status=200 durationMs=4.565
+2026-12-09T14:27:15.083Z info web [d282f98406b2708399cff89b9fde5001] GET /assets/use-theme-CVVeoeEL.js responded 200 method=GET path=/assets/use-theme-CVVeoeEL.js status=200 durationMs=4.911
+2026-12-09T14:27:15.084Z info web [af58b82fc90488ddb30c63aab0dd4795] GET /assets/nav-FZMPN2PS.js responded 200 method=GET path=/assets/nav-FZMPN2PS.js status=200 durationMs=4.682
+2026-12-09T14:27:15.084Z info web [ee0d61cdcf032c38ac67ab1a4f691858] GET /assets/ui-DwpmF-H4.js responded 200 method=GET path=/assets/ui-DwpmF-H4.js status=200 durationMs=4.95
+2026-12-09T14:27:15.084Z info web [96d70d99ceb6adb44475c4387024ebf5] GET /assets/format-date-D6DoLrzR.js responded 200 method=GET path=/assets/format-date-D6DoLrzR.js status=200 durationMs=2.869
+2026-12-09T14:27:15.086Z info web [1336ee9f8ff2602d0201ab3d3f169f65] GET /assets/dispositions-czSGJGvo.js responded 200 method=GET path=/assets/dispositions-czSGJGvo.js status=200 durationMs=2.526
+2026-12-09T14:27:15.086Z info web [e8ef34986864e1448dcb481acfdee454] GET /assets/enum-order-YA5qtRcq.js responded 200 method=GET path=/assets/enum-order-YA5qtRcq.js status=200 durationMs=0.955
+2026-12-09T14:27:15.108Z info web [4495b8f09dda5f01705b3d52cdc96840] GET /assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2 responded 200 method=GET path=/assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2 status=200 durationMs=2.553
+2026-12-09T14:27:15.108Z info web [72db1c227e76f99aafe78746bcfeaeda] GET /assets/ibm-plex-serif-latin-600-normal-DAxitmSu.woff2 responded 200 method=GET path=/assets/ibm-plex-serif-latin-600-normal-DAxitmSu.woff2 status=200 durationMs=2.614
+2026-12-09T14:27:15.109Z info web [6bb0b7bceaaf3200f19a5ae168e988e7] GET /assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2 responded 200 method=GET path=/assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2 status=200 durationMs=2.913
+2026-12-09T14:27:15.162Z info web [18f3ccff510b31cf63ffe454c98dc3f6] GET /__manifest responded 200 method=GET path=/__manifest status=200 durationMs=0.983
+placeholder-ratio dark: rgb(168, 162, 158) = 6.01

@@ -1,0 +1,12 @@
+2026-12-09T14:28:11.752Z info web [8cddb8fe5cb18a071e7a799ce618d349] GET /auth/logout responded 200 method=GET path=/auth/logout status=200 durationMs=5.159
+2026-12-09T14:28:11.769Z info web [ee9f35f324382b52499eff06f705b335] GET /assets/entry.client-D33-cxBF.js responded 200 method=GET path=/assets/entry.client-D33-cxBF.js status=200 durationMs=7.902
+2026-12-09T14:28:11.769Z info web [0cfc9a063bb34babe6ff79a38270eabe] GET /assets/tokens-DXOBllYG.css responded 200 method=GET path=/assets/tokens-DXOBllYG.css status=200 durationMs=3.901
+2026-12-09T14:28:11.771Z info web [c088d7c0617e68fd3f8d853c02d2acb8] GET /assets/rolldown-runtime-BLXQ4ufn.js responded 200 method=GET path=/assets/rolldown-runtime-BLXQ4ufn.js status=200 durationMs=4.214
+2026-12-09T14:28:11.771Z info web [66c8e33825ccfe8690d871a7862e4c66] GET /assets/bundle-DDsKLIgq.css responded 200 method=GET path=/assets/bundle-DDsKLIgq.css status=200 durationMs=3.593
+2026-12-09T14:28:11.771Z info web [74e34ccabaac84291967d3ae7bdfebb0] GET /assets/app-Bs9iUZ2J.css responded 200 method=GET path=/assets/app-Bs9iUZ2J.css status=200 durationMs=3.419
+2026-12-09T14:28:11.772Z info web [74c903f912121d2779c9463e4155ee55] GET /assets/chunk-Z7SQORRT-wimH1EVV.js responded 200 method=GET path=/assets/chunk-Z7SQORRT-wimH1EVV.js status=200 durationMs=5.471
+2026-12-09T14:28:11.776Z info web [8d258363ada6b465c2527dc58742cbd1] GET /assets/jsx-runtime-DsDUoChv.js responded 200 method=GET path=/assets/jsx-runtime-DsDUoChv.js status=200 durationMs=5.659
+2026-12-09T14:28:11.776Z info web [1e82305b1a71320a518faaaa553d823d] GET /assets/use-theme-CVVeoeEL.js responded 200 method=GET path=/assets/use-theme-CVVeoeEL.js status=200 durationMs=4.766
+2026-12-09T14:28:11.777Z info web [481fe52fede6f15a1aa0b37e4656d162] GET /assets/auth.logout-DTq7fASh.js responded 200 method=GET path=/assets/auth.logout-DTq7fASh.js status=200 durationMs=4.692
+2026-12-09T14:28:11.777Z info web [7bdaa4dfc8e52c4466bf27abef2ee682] GET /assets/root-BPJZEq0G.js responded 200 method=GET path=/assets/root-BPJZEq0G.js status=200 durationMs=5.476
+2026-12-09T14:28:11.816Z info web [99a371935de5cb6c51d7532b2b5c644e] GET /__manifest responded 200 method=GET path=/__manifest status=200 durationMs=1.014
