@@ -7,8 +7,8 @@
   <ItemGroup>
     <!-- Runtime / Host / Persistence / Crypto Dependencies -->
     <!-- Local dev loop (feature 015 Gate 5, ADR 0049). One exact Aspire release for every package below (ADR 0054); it must stay at or above the GHSA-f7vh-h5g3-7jrh fix recorded in ADR 0053. Never suppress NuGet audit warnings. -->
-    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
     <!-- The Dashboard and the orchestrator (DCP) for the restoring machine, see RoleRadar.AppHost.csproj. One pair per platform CI builds on. -->
     <PackageVersion Include="Aspire.Dashboard.Sdk.linux-arm64" Version="17.0.0" />
     <PackageVersion Include="Aspire.Dashboard.Sdk.linux-x64" Version="17.0.0" />
@@ -18,10 +18,10 @@
     <PackageVersion Include="Aspire.Hosting.Orchestration.linux-x64" Version="17.0.0" />
     <PackageVersion Include="Aspire.Hosting.Orchestration.osx-arm64" Version="17.0.0" />
     <PackageVersion Include="Aspire.Hosting.Orchestration.win-x64" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.JavaScript" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.MongoDB" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.JavaScript" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.MongoDB" Version="17.0.1" />
     <!-- The AppHost reads its Mongo tag from deploy/docker-compose.yml with this (ADR 0040). Same version Aspire.Hosting already brings in. -->
-    <PackageVersion Include="YamlDotNet" Version="18.1.0" />
+    <PackageVersion Include="YamlDotNet" Version="18.1.1" />
     <PackageVersion Include="Duende.IdentityServer" Version="8.0.11" />
     <PackageVersion Include="Duende.IdentityServer.AspNetIdentity" Version="8.0.11" />
     <PackageVersion Include="Duende.IdentityServer.EntityFramework" Version="8.0.11" />
@@ -42,7 +42,7 @@
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.Options" Version="10.0.16" />
-    <PackageVersion Include="ModelContextProtocol" Version="2.4.0" />
+    <PackageVersion Include="ModelContextProtocol" Version="2.4.1" />
     <PackageVersion Include="MongoDB.Driver" Version="3.14.1" />
     <PackageVersion Include="OpenTelemetry" Version="1.21.0" />
     <PackageVersion Include="OpenTelemetry.Exporter.InMemory" Version="1.21.0" />
@@ -58,7 +58,7 @@
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
     <PackageVersion Include="NetArchTest.Rules" Version="1.3.2" />
     <PackageVersion Include="Testcontainers.MongoDb" Version="4.17.0" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
-    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
 </Project>
