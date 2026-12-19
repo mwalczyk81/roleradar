@@ -1,0 +1,12 @@
+2026-12-19T07:42:43.727Z info web [3ea31c7d7e857cd6a0ee37c1fea68c41] GET /auth/logout responded 200 method=GET path=/auth/logout status=200 durationMs=5.08
+2026-12-19T07:42:43.743Z info web [2163cd1825bd352b68a8ced873d1047d] GET /assets/entry.client-D33-cxBF.js responded 200 method=GET path=/assets/entry.client-D33-cxBF.js status=200 durationMs=7.313
+2026-12-19T07:42:43.745Z info web [da076fc2348913494415a15563bf8426] GET /assets/tokens-DXOBllYG.css responded 200 method=GET path=/assets/tokens-DXOBllYG.css status=200 durationMs=3.849
+2026-12-19T07:42:43.745Z info web [c6a679f87233a23914335541ce4f3f50] GET /assets/bundle-DDsKLIgq.css responded 200 method=GET path=/assets/bundle-DDsKLIgq.css status=200 durationMs=3.68
+2026-12-19T07:42:43.746Z info web [e469b4ecbc41283dc9c0d723055332e1] GET /assets/app-Bs9iUZ2J.css responded 200 method=GET path=/assets/app-Bs9iUZ2J.css status=200 durationMs=4.38
+2026-12-19T07:42:43.747Z info web [11e61d53bd3c46561231d77d477acdd0] GET /assets/rolldown-runtime-BLXQ4ufn.js responded 200 method=GET path=/assets/rolldown-runtime-BLXQ4ufn.js status=200 durationMs=3.678
+2026-12-19T07:42:43.748Z info web [92f7dbcdbf64e880571fe8f556a49b7d] GET /assets/chunk-Z7SQORRT-wimH1EVV.js responded 200 method=GET path=/assets/chunk-Z7SQORRT-wimH1EVV.js status=200 durationMs=5.589
+2026-12-19T07:42:43.748Z info web [73f2a70a2d570745d60c6f11095241e4] GET /assets/jsx-runtime-DsDUoChv.js responded 200 method=GET path=/assets/jsx-runtime-DsDUoChv.js status=200 durationMs=4.369
+2026-12-19T07:42:43.750Z info web [786ce52ad5f7b079844d465366c3ee6e] GET /assets/root-BPJZEq0G.js responded 200 method=GET path=/assets/root-BPJZEq0G.js status=200 durationMs=3.994
+2026-12-19T07:42:43.751Z info web [6f7de666afdfb7f24929471364137905] GET /assets/use-theme-CVVeoeEL.js responded 200 method=GET path=/assets/use-theme-CVVeoeEL.js status=200 durationMs=4.373
+2026-12-19T07:42:43.752Z info web [3be976ee2566a78f678c9ef2d029c125] GET /assets/auth.logout-DTq7fASh.js responded 200 method=GET path=/assets/auth.logout-DTq7fASh.js status=200 durationMs=5.064
+2026-12-19T07:42:43.789Z info web [8bb8e4e58d2e272ece3b5391f9ca9f75] GET /__manifest responded 200 method=GET path=/__manifest status=200 durationMs=0.958

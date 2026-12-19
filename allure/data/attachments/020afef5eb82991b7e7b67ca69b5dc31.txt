@@ -1,0 +1,7 @@
+2026-12-19T07:35:58.540Z info web [1f94d62386b9ee7b1aa35b07724d57dc] GET /postings responded 200 method=GET path=/postings status=200 durationMs=7.264
+2026-12-19T07:35:58.561Z info web [fc85c0d097b2a19d284cee869f359a41] GET /assets/tokens-DXOBllYG.css responded 200 method=GET path=/assets/tokens-DXOBllYG.css status=200 durationMs=3.715
+2026-12-19T07:35:58.562Z info web [b28dbf1355b41116bee3a4b30f196bc8] GET /assets/bundle-DDsKLIgq.css responded 200 method=GET path=/assets/bundle-DDsKLIgq.css status=200 durationMs=2.163
+2026-12-19T07:35:58.562Z info web [6f9a5d6ab8ef083bd77850006acafc0a] GET /assets/app-Bs9iUZ2J.css responded 200 method=GET path=/assets/app-Bs9iUZ2J.css status=200 durationMs=1.151
+2026-12-19T07:35:58.577Z info web [83a61aff771cbd725246ff4dddb98bf1] GET /assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2 responded 200 method=GET path=/assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2 status=200 durationMs=1.596
+2026-12-19T07:35:58.577Z info web [81b7e9a32be2dca0173bcb7ac6ab31f4] GET /assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2 responded 200 method=GET path=/assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2 status=200 durationMs=0.828
+2026-12-19T07:35:58.577Z info web [bd7f0636388150377cbf3ec5731c9e6e] GET /assets/ibm-plex-serif-latin-600-normal-DAxitmSu.woff2 responded 200 method=GET path=/assets/ibm-plex-serif-latin-600-normal-DAxitmSu.woff2 status=200 durationMs=1.13

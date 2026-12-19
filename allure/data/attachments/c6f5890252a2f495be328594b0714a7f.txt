@@ -1,0 +1,11 @@
+2026-12-19T07:36:09.015Z info web [72214975304cb0a6c17acf066d862b39] GET /no-such-route responded 404 method=GET path=/no-such-route status=404 durationMs=7.837
+2026-12-19T07:36:09.028Z info web [73f3851f04988256b28b3b8b117c534e] GET /assets/entry.client-D33-cxBF.js responded 200 method=GET path=/assets/entry.client-D33-cxBF.js status=200 durationMs=5.051
+2026-12-19T07:36:09.032Z info web [2d01cfbfa9fd6e8fa8befc5819f95a31] GET /assets/app-Bs9iUZ2J.css responded 200 method=GET path=/assets/app-Bs9iUZ2J.css status=200 durationMs=3.62
+2026-12-19T07:36:09.032Z info web [11ff060d28e88cf9222c063641146a97] GET /assets/rolldown-runtime-BLXQ4ufn.js responded 200 method=GET path=/assets/rolldown-runtime-BLXQ4ufn.js status=200 durationMs=3.567
+2026-12-19T07:36:09.032Z info web [039f6dad08047b6b0a84180231993e66] GET /assets/tokens-DXOBllYG.css responded 200 method=GET path=/assets/tokens-DXOBllYG.css status=200 durationMs=3.316
+2026-12-19T07:36:09.033Z info web [53b8a1cd215d13288e9c6ff83948b52d] GET /assets/bundle-DDsKLIgq.css responded 200 method=GET path=/assets/bundle-DDsKLIgq.css status=200 durationMs=2.796
+2026-12-19T07:36:09.034Z info web [a468afbdf92f02e8226cc6fedd75ec0c] GET /assets/chunk-Z7SQORRT-wimH1EVV.js responded 200 method=GET path=/assets/chunk-Z7SQORRT-wimH1EVV.js status=200 durationMs=5.076
+2026-12-19T07:36:09.034Z info web [db710aa0631f94b88412d278da93067b] GET /assets/jsx-runtime-DsDUoChv.js responded 200 method=GET path=/assets/jsx-runtime-DsDUoChv.js status=200 durationMs=3.796
+2026-12-19T07:36:09.037Z info web [6057b76b9f48a766e1006c3c85513bf6] GET /assets/root-BPJZEq0G.js responded 200 method=GET path=/assets/root-BPJZEq0G.js status=200 durationMs=3.466
+2026-12-19T07:36:09.038Z info web [bc77c6b0c7eaf7999b34d9c148ca6c28] GET /assets/use-theme-CVVeoeEL.js responded 200 method=GET path=/assets/use-theme-CVVeoeEL.js status=200 durationMs=4.053
+2026-12-19T07:36:09.075Z info web [05213d8ac22c060f759f79652614e723] GET /__manifest responded 200 method=GET path=/__manifest status=200 durationMs=0.898
