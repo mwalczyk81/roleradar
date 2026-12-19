@@ -4,9 +4,9 @@
     "net10.0": {
       "Geralt": {
         "type": "Direct",
-        "requested": "[4.5.0, )",
-        "resolved": "4.5.0",
-        "contentHash": "Wi9Hu/x65xkiZUMBRPT1U3UCUlmsUszJgcBlywHnT2ZLiQgpU/bBmcHHI//u3Lk8xkPfdBYLRc7YokZuB7rIFQ==",
+        "requested": "[4.5.1, )",
+        "resolved": "4.5.1",
+        "contentHash": "FwWovgUhyjPHd67Sw4QCcXBkVxKeJa2FKErZEB9lB9c/wyNePHrR24ZVgpO2aMDwMeRC5t2dsgQdWgG9IPmz2A==",
         "dependencies": {
           "libsodium": "[1.0.22, 1.0.23)"
         }
