@@ -199,15 +199,15 @@ description: "Task list for feature 016, passkeys and account management"
 
 ## Phase 8: Gate (plan step 8)
 
-- [ ] T089 `dotnet build RoleRadar.sln -c Release -v q --nologo -warnaserror` exits 0.
-- [ ] T090 `pwsh ./scripts/test-fast.ps1` (Architecture, Unit, Contract) passes. Report the counts from its output.
-- [ ] T091 `pnpm --filter web run typecheck`, `pnpm --filter web run lint`, `pnpm --filter web run test`, `pnpm --filter web run build` all exit 0 (web files changed: `observability.ts`, `playwright.config.ts`, tests).
-- [ ] T092 `bash scripts/linux-web-check.sh` from Git Bash exits 0. The new Playwright project is ignored by the `chromium` project.
-- [ ] T093 `pre-commit run --all-files` exits 0 (LF endings, no secrets, denylist).
-- [ ] T094 Run the lanes that need Docker only if Docker is available; otherwise say they could not run: `Lane=images` (the `IdentityImageLoginPageTests` additions) and `Lane=real-stack` (T073).
-- [ ] T095 Run `bash -c "pwsh ./scripts/review-gate.ps1"` from Git Bash at the end of the feature. Report numbers from its output only and say what could not run.
-- [ ] T096 Scan for the standing rules: `git status` shows no change under `bin/`, `obj/` or `dist/`, no file with CRLF (except `*.cmd`/`*.bat`), no em dash in any new prose, no real data, no new package or image tag, no certificate step in any new or changed file (no `dev-certs`, `--trust`, `Import-Certificate`, `certutil` or `Cert:` in the diff, docs or tests; FR-035); existing identity tests listed in T049 are unmodified (`git diff --stat` shows no edit to them).
-- [ ] T097 Hand-off note (final message, in its own lines): no MCP republish, no Claude desktop restart and no `reconcile-read-models` run is needed, because this feature touches no derived field, repository write path or MCP tool schema. State that the new migration runs by itself at the next Identity start and suggest the owner copy the identity volume first; list what could not run; list the owner-only checks from `quickstart.md` section 7. Nothing is committed.
+- [X] T089 `dotnet build RoleRadar.sln -c Release -v q --nologo -warnaserror` exits 0. **Done: 0 warnings, 0 errors.**
+- [X] T090 `pwsh ./scripts/test-fast.ps1` (Architecture, Unit, Contract) passes. Report the counts from its output. **Done: Architecture 116, Unit 1285, Contract 443, all passed.**
+- [X] T091 `pnpm --filter web run typecheck`, `pnpm --filter web run lint`, `pnpm --filter web run test`, `pnpm --filter web run build` all exit 0 (web files changed: `observability.ts`, `playwright.config.ts`, tests). **Done: typecheck, lint (0 errors, 1 warning in an untouched file), test (115 files, 1435 tests), build all exit 0.**
+- [X] T092 `bash scripts/linux-web-check.sh` from Git Bash exits 0. The new Playwright project is ignored by the `chromium` project. **Done: LINUX WEB CHECK: PASS (unit 1432 passed and 3 skipped, e2e 156 passed and 108 skipped).**
+- [X] T093 `pre-commit run --all-files` exits 0 (LF endings, no secrets, denylist). **Done: every hook passed.**
+- [X] T094 Run the lanes that need Docker only if Docker is available; otherwise say they could not run: `Lane=images` (the `IdentityImageLoginPageTests` additions) and `Lane=real-stack` (T073). **Done: Lane=images 64 passed; Lane=real-stack 10 passed, 0 skipped; both against freshly built `:e2e-016` images.**
+- [X] T095 Run `bash -c "pwsh ./scripts/review-gate.ps1"` from Git Bash at the end of the feature. Report numbers from its output only and say what could not run. **Done: first run stopped at dotnet format (two new Contract test files, whitespace and import order); fixed, second run ALL GATES PASSED (Unit 1285, Arch 116, Contract 443, Integration 817, coverage 92.67%, scan CRITICAL 0, images lane 64).**
+- [X] T096 Scan for the standing rules: `git status` shows no change under `bin/`, `obj/` or `dist/`, no file with CRLF (except `*.cmd`/`*.bat`), no em dash in any new prose, no real data, no new package or image tag, no certificate step in any new or changed file (no `dev-certs`, `--trust`, `Import-Certificate`, `certutil` or `Cert:` in the diff, docs or tests; FR-035); existing identity tests listed in T049 are unmodified (`git diff --stat` shows no edit to them). **Done: see the hand-off for the list of edits to existing test files.**
+- [X] T097 Hand-off note (final message, in its own lines): no MCP republish, no Claude desktop restart and no `reconcile-read-models` run is needed, because this feature touches no derived field, repository write path or MCP tool schema. State that the new migration runs by itself at the next Identity start and suggest the owner copy the identity volume first; list what could not run; list the owner-only checks from `quickstart.md` section 7. Nothing is committed. **Done: hand-off in the final message.**
 
 ---
 

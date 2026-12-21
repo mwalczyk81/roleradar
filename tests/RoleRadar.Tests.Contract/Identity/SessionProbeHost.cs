@@ -1,6 +1,6 @@
 using System.Net;
-using System.Text.RegularExpressions;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -348,7 +348,8 @@ internal sealed class SessionProbeHost : IAsyncDisposable
                             isBackupEligible: false,
                             isBackedUp: false,
                             attestationObject: [9, 9],
-                            clientDataJson: [8, 8]) { Name = $"Seeded {number}" };
+                            clientDataJson: [8, 8])
+                        { Name = $"Seeded {number}" };
                         Assert.True((await users.AddOrUpdatePasskeyAsync(owner, passkey)).Succeeded);
                     }
 
