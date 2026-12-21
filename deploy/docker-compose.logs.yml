@@ -17,7 +17,7 @@ x-logging: &default-logging
 
 services:
   logs:
-    image: amir20/dozzle:v11.5.0@sha256:74600d62dd73a72a5d36fbd0c98af649203df921d74310b7ed383ef63392358e
+    image: amir20/dozzle:v11.6.2@sha256:eb26b30adc2284e7b1a0ba2aeda78b1665c5271942c4b00c9d68e5a313ea4ac9
     logging: *default-logging
     read_only: true
     tmpfs:
