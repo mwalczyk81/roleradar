@@ -11,7 +11,7 @@ import {
   type ScreenshotView,
   type Theme,
 } from "./support/demo-capture.js";
-import { nextUnusedTotpCode } from "./support/totp.js";
+import { signInThroughIdentity } from "./support/identity-signin.js";
 
 /**
  * Feature 012: the README screenshots, captured from the running demo stack (deploy/demo/docker-compose.yml) in light
@@ -125,15 +125,8 @@ const VIEWS: View[] = [
 ];
 
 async function signIn(page: Page, credentials: DemoCredentials, origin: string): Promise<void> {
-  await page.goto("/", { waitUntil: "domcontentloaded" });
-  await page.getByLabel("Username").fill(credentials.username);
-  await page.getByLabel("Password").fill(credentials.password);
-  await page.getByRole("button", { name: "Sign In" }).click();
-  const codeField = page.getByLabel("6-Digit Authenticator Code");
-  await codeField.waitFor();
-  await codeField.fill(await nextUnusedTotpCode(credentials.totpSecret));
-  await page.getByRole("button", { name: "Verify Code" }).click();
-  await page.waitForURL((url) => url.origin === origin);
+  const owner = { username: credentials.username, password: credentials.password, totpKey: credentials.totpSecret };
+  await signInThroughIdentity(page, "/", owner, (url) => url.origin === origin);
 }
 
 test.describe.configure({ mode: "serial" });

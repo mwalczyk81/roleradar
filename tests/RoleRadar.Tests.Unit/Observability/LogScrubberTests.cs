@@ -93,6 +93,79 @@ public sealed class LogScrubberTests
         Assert.Equal(LogScrubber.Redacted, LogScrubber.ScrubProperty(key, "SENTINEL-VALUE-7f3a"));
     }
 
+    // Feature 016 (T007): passkey and credential material is never logged. Fragments are matched anywhere in the key, ignoring
+    // case, '-' and '_'; challenge and signature are exact keys. There is no value-shape rule for base64url blobs: the primary
+    // defence is that no logging method accepts such a value (contracts/security-events.md).
+    [Theory]
+    [InlineData("credential")]
+    [InlineData("credentialId")]
+    [InlineData("credential_id")]
+    [InlineData("passkey")]
+    [InlineData("passkeyName")]
+    [InlineData("assertion")]
+    [InlineData("attestation")]
+    [InlineData("attestationObject")]
+    [InlineData("publicKey")]
+    [InlineData("public-key")]
+    [InlineData("clientData")]
+    [InlineData("clientDataJSON")]
+    [InlineData("authenticatorData")]
+    [InlineData("rawId")]
+    [InlineData("raw_id")]
+    [InlineData("challenge")]
+    [InlineData("Challenge")]
+    [InlineData("signature")]
+    [InlineData("Signature")]
+    public void Rule_PasskeyKey_ValueIsRedacted(string key)
+    {
+        Assert.True(LogScrubber.IsSensitiveKey(key), $"'{key}' must be treated as sensitive.");
+        Assert.Equal(LogScrubber.Redacted, LogScrubber.ScrubProperty(key, "SENTINEL-VALUE-7f3a"));
+    }
+
+    [Theory]
+    [InlineData("subject")]
+    [InlineData("reason")]
+    [InlineData("action")]
+    [InlineData("sign")]
+    [InlineData("challengeTimeoutMs")]
+    public void Rule_PasskeyEventProperties_AreNotSensitive(string key)
+    {
+        Assert.False(LogScrubber.IsSensitiveKey(key), $"'{key}' must stay loggable.");
+    }
+
+    [Theory]
+    [InlineData("{\"rawId\":\"SENTINEL-RAWID\",\"type\":\"public-key\"}", "SENTINEL-RAWID", "public-key")]
+    [InlineData("{\"challenge\":\"SENTINEL-CHAL\",\"rpId\":\"localhost\"}", "SENTINEL-CHAL", "localhost")]
+    [InlineData("{\"clientDataJSON\":\"SENTINEL-CDJ\",\"authenticatorData\":\"SENTINEL-AD\",\"signature\":\"SENTINEL-SIG\",\"userVerification\":\"required\"}", "SENTINEL-SIG", "required")]
+    public void Rule_JsonPairWithPasskeyKey_IsRedacted(string input, string secret, string kept)
+    {
+        var output = LogScrubber.ScrubText(input);
+
+        Assert.DoesNotContain(secret, output, StringComparison.Ordinal);
+        Assert.Contains(kept, output, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("assertion rejected credentialId=SENTINEL-CRED-7f3a for owner", "SENTINEL-CRED-7f3a")]
+    [InlineData("rawId=SENTINEL-RAW-7f3a malformed", "SENTINEL-RAW-7f3a")]
+    [InlineData("passkey=SENTINEL-PK-7f3a refused", "SENTINEL-PK-7f3a")] // gitleaks:allow (fictional redaction test vector, not a credential)
+    public void Rule_PasskeyKeyValuePair_InFreeText_IsRedacted(string input, string secret)
+    {
+        var output = LogScrubber.ScrubText(input);
+
+        Assert.DoesNotContain(secret, output, StringComparison.Ordinal);
+        Assert.Contains(LogScrubber.Redacted, output, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void NoValueShapeRule_ALongIdLikeValueUnderAHarmlessKeyIsUntouched()
+    {
+        const string blob = "q83vEjRWVd0b1pYk2w3J-AbCdEfGhIjKlMnOpQrStU"; // 43 base64url characters, a fictional id
+        Assert.Equal($"{{\"entityId\":\"{blob}\"}}", LogScrubber.ScrubText($"{{\"entityId\":\"{blob}\"}}"));
+        Assert.Equal(blob, LogScrubber.ScrubProperty("entityId", blob));
+        Assert.Equal($"lookup of {blob} took 4 ms", LogScrubber.ScrubText($"lookup of {blob} took 4 ms"));
+    }
+
     [Theory]
     [InlineData("statusCode")]
     [InlineData("method")]

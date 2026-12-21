@@ -100,3 +100,11 @@ builder.Services.AddIdentityServer(options =>
 - **Good**: Complete isolation between domain data in MongoDB and authentication state in SQLite.
 - **Good**: Excluded from RoleRadar domain backups without complex collection filtering.
 - **Neutral**: File locking requires volume mounting permissions in read-only container rootfs environments (addressed by mounting `/data/identity` as an explicit persistent read-write volume while root remains read-only).
+
+## Addendum (2026-12-10, feature 016): the identity database now holds passkeys
+
+Passkeys are stored in this SQLite database ([ADR 0055](0055-passkeys-on-the-platform-provider.md)), so what this ADR says about it now covers them:
+
+- **Still outside backup archives.** A restored domain backup brings back no passkey.
+- **Losing the identity volume loses the passkeys** along with the owner account. The way back is `identity create-owner` and adding passkeys again.
+- **Passkeys are bound to the site address.** Changing the issuer's host name makes them unusable even with the file intact; password plus one-time code still works.

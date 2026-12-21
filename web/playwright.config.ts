@@ -48,7 +48,8 @@ export default defineConfig({
     {
       name: "chromium",
       // The real-stack spec must only run in the real-stack project: this project maps identity to host port 5001.
-      testIgnore: ["**/real-stack.spec.ts", "**/*.real-stack.spec.ts"],
+      // identity-passkeys needs a .NET Identity host and has its own project below.
+      testIgnore: ["**/real-stack.spec.ts", "**/*.real-stack.spec.ts", "**/identity-passkeys.spec.ts"],
       use: {
         ...devices["Desktop Chrome"],
         launchOptions: {
@@ -58,6 +59,13 @@ export default defineConfig({
           ],
         },
       },
+    },
+    {
+      // Feature 016: passkeys over plain http://localhost, run by IdentityPasskeyBrowserTests. No certificate flag, no host
+      // mapping, and the file-wide ignoreHTTPSErrors is turned off.
+      name: "identity-passkeys",
+      testMatch: ["**/identity-passkeys.spec.ts"],
+      use: { ...devices["Desktop Chrome"], ignoreHTTPSErrors: false },
     },
     {
       name: "real-stack",

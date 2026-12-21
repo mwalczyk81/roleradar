@@ -63,7 +63,9 @@ internal static class AppHostSettings
 
     // ---- OIDC, derived from the host ports so issuer, authority and redirect URIs cannot disagree ----
 
-    public static readonly string IdentityIssuerUri = $"http://127.0.0.1:{IdentityHostPort}";
+    // Identity alone is addressed by name: a passkey's relying party must be a domain, never an IP literal (feature 016,
+    // ADR 0049 addendum). Everything else stays on 127.0.0.1.
+    public static readonly string IdentityIssuerUri = $"http://localhost:{IdentityHostPort}";
     public static readonly string ApiBaseUri = $"http://127.0.0.1:{ApiHostPort}";
     public static readonly string WebRedirectUri = $"http://127.0.0.1:{WebHostPort}/auth/callback";
     public static readonly string WebPostLogoutRedirectUri = $"http://127.0.0.1:{WebHostPort}/auth/logout";

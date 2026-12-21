@@ -33,6 +33,19 @@ Creates a compressed, streaming passphrase-encrypted archive (`.rrbak`) of the d
 > CLI arguments like `--passphrase <value>` are explicitly forbidden for security.
 > **Backup Consistency Note**: Backups are guaranteed consistent only when no writes occur during the dump because MongoDB's `--oplog` flag cannot be replayed together with namespace filtering (`--nsInclude`).
 
+## `roleradar identity recover-owner`
+
+The way back in when every passkey and the authenticator are lost. It works on the identity database (`ROLERADAR_IDENTITY_DB`), the same one `identity create-owner` uses. It takes no options: there is no `--yes`, no `--confirm` and no password option.
+
+It needs an interactive terminal and refuses piped input. In order:
+
+1. It says how many passkeys will be removed, that the authenticator key will be replaced and that every session ends, and asks you to type `RECOVER-OWNER-ACCESS` exactly.
+2. It asks for a new password, twice, without echoing it. Leave the first entry empty to keep the current one. The rules are those of the account page: at least 8 characters with Identity's default composition rules.
+3. It prints a new Base32 secret and `otpauth://` link (no QR code) and asks for a 6-digit code from your authenticator app.
+4. Only then does it write, in one transaction: the new password if you gave one, the new authenticator key, removal of every passkey, an end to every session and refresh token, and clearing of any lockout.
+
+Cancelling, a mismatched or refused password, or a wrong code changes nothing. Access tokens already issued run out within about 10 minutes. Afterwards sign in with password and code, and add a passkey again from the account area.
+
 ## `roleradar reconcile-read-models`
 
 Backfills the derived, denormalised fields the OData read models rely on (postings, applications, criteria). It is a dry run unless `--confirm RECONCILE-READ-MODELS` is passed. Only the owner runs it on real data, in the order given in [docs/operations/reconcile-read-models.md](operations/reconcile-read-models.md); automated agents and CI never do.

@@ -245,7 +245,10 @@ public sealed partial class AppHostComposeParityArchitectureTests
     [Fact]
     public void Issuer_RedirectUris_AndAuthority_AreDerivedFromTheSameHostPorts()
     {
-        Assert.Matches(@"IdentityIssuerUri\s*=\s*\$""http://127\.0\.0\.1:\{IdentityHostPort\}""", Settings);
+        // Feature 016 (ADR 0049 addendum): a WebAuthn relying party must be a domain, so Identity alone is addressed by name.
+        Assert.Matches(@"IdentityIssuerUri\s*=\s*\$""http://localhost:\{IdentityHostPort\}""", Settings);
+        Assert.Equal(15001, ConstInt(Settings, "IdentityHostPort"));
+        Assert.Contains(".WithEnvironment(\"HOST\", \"127.0.0.1\")", Program, StringComparison.Ordinal);
         Assert.Matches(@"ApiBaseUri\s*=\s*\$""http://127\.0\.0\.1:\{ApiHostPort\}""", Settings);
         Assert.Matches(@"WebRedirectUri\s*=\s*\$""http://127\.0\.0\.1:\{WebHostPort\}/auth/callback""", Settings);
         Assert.Matches(@"WebPostLogoutRedirectUri\s*=\s*\$""http://127\.0\.0\.1:\{WebHostPort\}/auth/logout""", Settings);

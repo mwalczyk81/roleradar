@@ -1,0 +1,46 @@
+@page
+@model RoleRadar.Identity.Pages.Account.Manage.FirstPasskeyModel
+@{
+    ViewData["Title"] = "Add a passkey";
+}
+
+@if (Model.Skipped)
+{
+    <h1>No passkey added</h1>
+    <p>You can add a passkey later from the account area.</p>
+    <p><a href="/Account/Manage">Open the account area</a></p>
+    <a class="button button-primary" href="@Model.Destination">Continue</a>
+}
+else
+{
+    <h1>Add a passkey</h1>
+    <p>A passkey lets you sign in with your fingerprint, face or device PIN instead of a password and a code. You can skip this and add one later from the account area.</p>
+
+    @if (Model.Message is not null)
+    {
+        <div class="alert alert-danger" role="alert"><div class="alert-body"><p>@Model.Message</p></div></div>
+    }
+
+    <form method="post" action="/Account/Manage/FirstPasskey?handler=Add&amp;returnUrl=@Uri.EscapeDataString(Model.Destination)" class="passkey-form" data-passkey-mode="create" data-options="@Model.OptionsJson">
+        @Html.AntiForgeryToken()
+        <div class="form-group">
+            <label for="Name">Name this passkey</label>
+            <input id="Name" name="Name" type="text" maxlength="40" value="@Model.Name" autocomplete="off" />
+        </div>
+        <input type="hidden" name="PasskeyCredentialJson" value="" />
+        <button type="submit" class="button button-primary">Add a passkey</button>
+        <div class="alert alert-danger" role="alert" data-passkey-error hidden></div>
+    </form>
+
+    <form method="post" action="/Account/Manage/FirstPasskey?handler=Skip&amp;returnUrl=@Uri.EscapeDataString(Model.Destination)">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="button button-secondary">Skip for now</button>
+    </form>
+}
+
+@section Scripts {
+    @if (!Model.Skipped)
+    {
+        <script src="/js/passkeys.js"></script>
+    }
+}

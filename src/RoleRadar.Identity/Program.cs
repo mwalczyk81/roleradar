@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using OpenTelemetry.Trace;
 using RoleRadar.Identity.Configuration;
@@ -104,6 +105,10 @@ public partial class Program
 
         builder.Services.AddIdentity<IdentityUser<Guid>, IdentityRole<Guid>>(options =>
         {
+            // Feature 016 (research R11): schema version 3, shared by every place that builds the context.
+            IdentityStoreSetup.ConfigureIdentityOptions(options);
+            // Feature 016 (FR-014): the password page's rules, shared with identity recover-owner.
+            OwnerPasswordRules.Configure(options.Password);
             options.Lockout.AllowedForNewUsers = true;
             options.Lockout.MaxFailedAccessAttempts = 5;
             options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
@@ -117,6 +122,42 @@ public partial class Program
 
         var issuerUri = builder.Configuration["Identity:IssuerUri"]
             ?? Environment.GetEnvironmentVariable("ROLERADAR_IDENTITY_ISSUER_URI");
+
+        // Feature 016 (passkeys and the account area). The relying party and the one allowed origin come from the issuer address and are never
+        // hard-coded (contracts/configuration.md). A passkey must verify the user and be discoverable, because sign-in is usernameless.
+        var passkeyEnvironment = new PasskeyEnvironment(issuerUri);
+        builder.Services.AddSingleton(passkeyEnvironment);
+        builder.Services.Configure<IdentityPasskeyOptions>(options =>
+        {
+            passkeyEnvironment.Configure(options);
+            options.UserVerificationRequirement = "required";
+            options.ResidentKeyRequirement = "required";
+        });
+
+        // Research R7: another session's cookie must end within the access-token tail (10 minutes), and the platform default for the stamp
+        // check is 30 minutes. One minute, driven by the host's TimeProvider so tests control it.
+        builder.Services.TryAddSingleton(TimeProvider.System);
+        builder.Services.AddOptions<SecurityStampValidatorOptions>().Configure<TimeProvider>((options, clock) =>
+        {
+            options.ValidationInterval = TimeSpan.FromMinutes(1);
+            options.TimeProvider = clock;
+        });
+
+        // The window can only be shortened, within 1 to 600 seconds; an invalid value stops startup here (research R6).
+        var recentSignInWindow = RecentSignIn.ResolveWindow(builder.Configuration[RecentSignIn.WindowSettingName]);
+        builder.Services.AddSingleton(services => new RecentSignIn(services.GetRequiredService<TimeProvider>(), recentSignInWindow));
+        builder.Services.AddSingleton<PasskeyHandle>();
+        builder.Services.AddSingleton<AuthenticatorEnrolment>();
+        builder.Services.AddScoped<AuthenticatorKeyReplacement>();
+        builder.Services.AddScoped<PasskeyLastUsedStore>();
+        builder.Services.AddScoped<PasskeyService>();
+        builder.Services.AddScoped<CurrentSessionId>();
+        builder.Services.AddScoped<OwnerGrantRevocation>();
+        builder.Services.AddScoped<CredentialChangeCoordinator>();
+        builder.Services.AddScoped<OwnerSignIn>();
+        builder.Services.AddScoped<PasskeySignInPolicy>();
+        builder.Services.AddScoped<FirstPasskeyPrompt>();
+        builder.Services.AddScoped<PasskeyRegistration>();
 
         var clients = IdentityServerConfig.GetClients(builder.Configuration).ToList();
 
@@ -181,8 +222,10 @@ public partial class Program
         app.UseStaticFiles();
         app.UseAccountSecurityHeaders(clients);
 
-        app.UseRateLimiter();
+        // The limiter reads the endpoint's RequireRateLimiting metadata, which only exists after routing has chosen the endpoint
+        // (ADR 0017 addendum). Static files above are served before it, so they are never limited.
         app.UseRouting();
+        app.UseRateLimiter();
 
         app.UseIdentityServer();
         app.UseAuthorization();

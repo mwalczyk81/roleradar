@@ -33,7 +33,9 @@ internal static class IdentityContractTestServer
     public static async Task<(WebApplication App, HttpClient Client, CookieContainer Cookies, string DbDir)> StartHostAsync(
         Action<WebApplicationBuilder>? configure = null,
         OwnerSecondFactor secondFactor = OwnerSecondFactor.ActivatedByCode,
-        string[]? extraArgs = null)
+        string[]? extraArgs = null,
+        TimeProvider? timeProvider = null,
+        bool promptOffered = true)
     {
         var tempDir = Path.Combine(Path.GetTempPath(), "rrtest_identity_contract_" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(tempDir);
@@ -57,6 +59,12 @@ internal static class IdentityContractTestServer
                     ["Clients:Web:RedirectUri"] = "https://localhost:5003/auth/callback",
                     ["Clients:Web:PostLogoutRedirectUri"] = "https://localhost:5003/auth/logout",
                 });
+                if (timeProvider is not null)
+                {
+                    // Feature 016 (T038): a test clock that replaces the host's TimeProvider, so a test can pass the stamp check interval.
+                    builder.Services.AddSingleton(timeProvider);
+                }
+
                 configure?.Invoke(builder);
             });
 
@@ -73,7 +81,22 @@ internal static class IdentityContractTestServer
                 var activated = await provisioningService.VerifyTotpAndActivateAsync(provisionResult.UserId, totpCode);
                 Assert.True(activated);
             }
-            else if (secondFactor == OwnerSecondFactor.EnabledWithoutCode)
+            if (promptOffered)
+            {
+                // Feature 016 (FR-008): an owner with no passkey is offered the "Add a passkey" step once after the first sign-in. The existing
+                // contract tests sign in an owner with no passkey and follow the redirect to the authorize URL, so by default the fixture marks
+                // the step as already offered. A test of the step itself starts the host with promptOffered: false.
+                dbContext.UserTokens.Add(new Microsoft.AspNetCore.Identity.IdentityUserToken<Guid>
+                {
+                    UserId = provisionResult.UserId,
+                    LoginProvider = "RoleRadar.Passkeys",
+                    Name = "PromptOffered",
+                    Value = "true",
+                });
+                await dbContext.SaveChangesAsync();
+            }
+
+            if (secondFactor == OwnerSecondFactor.EnabledWithoutCode)
             {
                 var owner = dbContext.Users.Single(u => u.Id == provisionResult.UserId);
                 owner.TwoFactorEnabled = true;
@@ -103,7 +126,80 @@ internal static class IdentityContractTestServer
 
     private const string DefaultCodeVerifier = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~0123456789";
 
+    /// <summary>The tokens of one authorization-code sign-in of the web client (feature 016).</summary>
+    internal sealed record SignedInTokens(string IdToken, string AccessToken, string? RefreshToken)
+    {
+        /// <summary>The <c>sid</c> claim of the id token: the session this sign-in created.</summary>
+        public string? Sid
+        {
+            get
+            {
+                var payload = IdToken.Split('.')[1];
+                using var json = JsonDocument.Parse(WebEncoders.Base64UrlDecode(payload));
+                return json.RootElement.TryGetProperty("sid", out var sid) ? sid.GetString() : null;
+            }
+        }
+    }
+
+    /// <summary>
+    /// An authorization-code flow for a browser that is ALREADY signed in: no login page is shown, the code comes straight back. Fails if
+    /// the host sends the browser to sign in (the session was rejected).
+    /// </summary>
+    public static async Task<SignedInTokens> AuthorizeWithExistingSessionAsync(HttpClient browser, string codeVerifier = DefaultCodeVerifier)
+    {
+        var challenge = Base64UrlTextEncoder.Encode(SHA256.HashData(Encoding.ASCII.GetBytes(codeVerifier)));
+        var authUrl = $"/connect/authorize?client_id=roleradar-web&response_type=code&scope=openid%20profile%20roleradar.api%20offline_access&redirect_uri={Uri.EscapeDataString("https://localhost:5003/auth/callback")}&code_challenge={challenge}&code_challenge_method=S256&state=state-{Guid.NewGuid():N}";
+        var authorize = await browser.GetAsync(authUrl);
+        AssertIsRedirect(authorize);
+        var location = authorize.Headers.Location!;
+        Assert.StartsWith("https://localhost:5003/auth/callback", location.ToString(), StringComparison.OrdinalIgnoreCase);
+        var code = QueryHelpers.ParseQuery(location.Query)["code"].ToString();
+        Assert.False(string.IsNullOrWhiteSpace(code), "Expected an authorization code for the signed-in browser.");
+
+        var token = await browser.PostAsync("/connect/token", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["client_id"] = "roleradar-web",
+            ["client_secret"] = "web-secret-test-123456789012345",
+            ["grant_type"] = "authorization_code",
+            ["code"] = code,
+            ["redirect_uri"] = "https://localhost:5003/auth/callback",
+            ["code_verifier"] = codeVerifier,
+        }));
+        Assert.Equal(HttpStatusCode.OK, token.StatusCode);
+        using var doc = JsonDocument.Parse(await token.Content.ReadAsStringAsync());
+        return new SignedInTokens(
+            doc.RootElement.GetProperty("id_token").GetString()!,
+            doc.RootElement.GetProperty("access_token").GetString()!,
+            doc.RootElement.TryGetProperty("refresh_token", out var refresh) ? refresh.GetString() : null);
+    }
+
+    /// <summary>The refresh-token grant of the web client, exactly as <c>session.server.ts</c> sends it. Returns the status and, on success, the new refresh token.</summary>
+    public static async Task<(HttpStatusCode Status, string? NewRefreshToken)> RefreshAsync(HttpClient client, string refreshToken)
+    {
+        using var response = await client.PostAsync("/connect/token", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["client_id"] = "roleradar-web",
+            ["client_secret"] = "web-secret-test-123456789012345",
+            ["grant_type"] = "refresh_token",
+            ["refresh_token"] = refreshToken,
+        }));
+        if (response.StatusCode != HttpStatusCode.OK)
+        {
+            return (response.StatusCode, null);
+        }
+
+        using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        return (response.StatusCode, doc.RootElement.TryGetProperty("refresh_token", out var next) ? next.GetString() : null);
+    }
+
     public static async Task<string> LoginAndGetIdTokenAsync(
+        HttpClient client,
+        IServiceProvider services,
+        string codeVerifier = DefaultCodeVerifier) =>
+        (await SignInAndGetTokensAsync(client, services, codeVerifier)).IdToken;
+
+    /// <summary>Signs the fictional owner in (password, then code) through the web client's authorization-code flow and returns the tokens.</summary>
+    public static async Task<SignedInTokens> SignInAndGetTokensAsync(
         HttpClient client,
         IServiceProvider services,
         string codeVerifier = DefaultCodeVerifier)
@@ -195,7 +291,10 @@ internal static class IdentityContractTestServer
         using var doc = JsonDocument.Parse(tokenJson);
         var idToken = doc.RootElement.GetProperty("id_token").GetString();
         Assert.False(string.IsNullOrWhiteSpace(idToken), "Expected valid id_token");
+        var accessToken = doc.RootElement.GetProperty("access_token").GetString();
+        Assert.False(string.IsNullOrWhiteSpace(accessToken), "Expected valid access_token");
+        var refreshToken = doc.RootElement.TryGetProperty("refresh_token", out var refresh) ? refresh.GetString() : null;
 
-        return idToken!;
+        return new SignedInTokens(idToken!, accessToken!, refreshToken);
     }
 }

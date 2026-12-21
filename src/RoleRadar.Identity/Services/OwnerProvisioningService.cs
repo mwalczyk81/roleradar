@@ -49,6 +49,7 @@ public class OwnerProvisioningService(
         services.AddSingleton(dbContext);
         services.AddIdentityCore<IdentityUser<Guid>>(options =>
             {
+                RoleRadar.Identity.Configuration.IdentityStoreSetup.ConfigureIdentityOptions(options);
                 options.Lockout.AllowedForNewUsers = true;
                 options.Lockout.MaxFailedAccessAttempts = 5;
                 options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);

@@ -20,8 +20,19 @@ public static partial class LogScrubber
 {
     public const string Redacted = "[redacted]";
 
-    private static readonly string[] SensitiveKeyFragments = ["password", "passphrase", "secret", "token", "authorization", "cookie"];
-    private static readonly string[] SensitiveExactKeys = ["otp", "totp", "code", "body", "content", "appendedtext", "notebody", "state", "nonce", "codechallenge", "codeverifier"];
+    // Feature 016: credential, passkey and WebAuthn ceremony material is never logged. No value-shape (base64url) rule exists on
+    // purpose: it would false-positive on ids and hashes, and the primary defence is that no logging method accepts such a value.
+    private static readonly string[] SensitiveKeyFragments =
+    [
+        "password", "passphrase", "secret", "token", "authorization", "cookie",
+        "credential", "passkey", "assertion", "attestation", "publickey", "clientdata", "authenticatordata", "rawid",
+    ];
+
+    private static readonly string[] SensitiveExactKeys =
+    [
+        "otp", "totp", "code", "body", "content", "appendedtext", "notebody", "state", "nonce", "codechallenge", "codeverifier",
+        "challenge", "signature",
+    ];
 
     [GeneratedRegex(@"\b(Bearer|Basic)\s+[^\s""',;]+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex AuthCredential();
@@ -32,7 +43,7 @@ public static partial class LogScrubber
     [GeneratedRegex(@"(mongodb(?:\+srv)?://)[^@/\s]+@", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex MongoUserInfo();
 
-    [GeneratedRegex(@"\b([A-Za-z_-]*(?:password|passphrase|secret|token|authorization|cookie)[A-Za-z_-]*|otp|totp|code)=[^\s&""',;]+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"\b([A-Za-z_-]*(?:password|passphrase|secret|token|authorization|cookie|credential|passkey|assertion|attestation|public[-_]?key|client[-_]?data|authenticator[-_]?data|raw[-_]?id)[A-Za-z_-]*|otp|totp|code|challenge|signature)=[^\s&""',;]+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex SensitivePair();
 
     [GeneratedRegex(@"""([A-Za-z_][A-Za-z0-9_-]*)""(\s*:\s*)""(?:[^""\\]|\\.)*""", RegexOptions.CultureInvariant)]
@@ -60,8 +71,9 @@ public static partial class LogScrubber
 
     /// <summary>
     /// True for keys whose values are never logged. Matching ignores case, '-' and '_': keys containing password,
-    /// passphrase, secret, token, authorization or cookie, and the exact keys otp, totp, code, body, content,
-    /// appendedText, noteBody, state, nonce, code_challenge and code_verifier.
+    /// passphrase, secret, token, authorization, cookie, credential, passkey, assertion, attestation, publicKey,
+    /// clientData, authenticatorData or rawId, and the exact keys otp, totp, code, body, content, appendedText, noteBody,
+    /// state, nonce, code_challenge, code_verifier, challenge and signature.
     /// </summary>
     public static bool IsSensitiveKey(string? key)
     {

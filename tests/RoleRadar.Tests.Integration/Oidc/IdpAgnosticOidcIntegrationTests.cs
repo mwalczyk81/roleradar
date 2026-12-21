@@ -20,6 +20,7 @@ using RoleRadar.Application.Tracking.Commands;
 using RoleRadar.Identity.Data;
 using RoleRadar.Identity.Services;
 using RoleRadar.Tests.Integration.Fixtures;
+using RoleRadar.Tests.Integration.Identity;
 using Xunit;
 
 namespace RoleRadar.Tests.Integration.Oidc;
@@ -158,6 +159,7 @@ public sealed class IdpAgnosticOidcIntegrationTests(IsolatedContainerMongoFixtur
             var loginPathAndQuery = loginLocation.IsAbsoluteUri ? loginLocation.PathAndQuery : loginLocation.ToString();
 
             var loginGetResp = await idpClient.GetAsync(loginPathAndQuery);
+            FirstPasskeyStep.ThrowIfRateLimited(loginGetResp, "the sign-in page");
             var loginHtml = await loginGetResp.Content.ReadAsStringAsync();
             var antiForgeryToken = ExtractRequestVerificationToken(loginHtml, loginPathAndQuery, loginGetResp.StatusCode);
             var queryParams = HttpUtility.ParseQueryString(new Uri(new Uri(identityBaseUrl), loginPathAndQuery).Query);
@@ -172,6 +174,7 @@ public sealed class IdpAgnosticOidcIntegrationTests(IsolatedContainerMongoFixtur
                 ["RequiresTwoFactor"] = "false",
                 ["__RequestVerificationToken"] = antiForgeryToken
             }));
+            FirstPasskeyStep.ThrowIfRateLimited(step1PostResp, "the password");
             Assert.Equal(HttpStatusCode.OK, step1PostResp.StatusCode);
             var step2Html = await step1PostResp.Content.ReadAsStringAsync();
             var step2AntiForgeryToken = ExtractRequestVerificationToken(step2Html, loginPathAndQuery, step1PostResp.StatusCode);
@@ -193,8 +196,8 @@ public sealed class IdpAgnosticOidcIntegrationTests(IsolatedContainerMongoFixtur
             }));
 
             Assert.True(loginPostResp.StatusCode is HttpStatusCode.Redirect or HttpStatusCode.RedirectMethod);
-            var callbackLoc = loginPostResp.Headers.Location!;
-            var callbackPath = callbackLoc.IsAbsoluteUri ? callbackLoc.PathAndQuery : callbackLoc.ToString();
+            // The first sign-in shows the skippable "Add a passkey" step (feature 016); skip it like a person would.
+            var callbackPath = await FirstPasskeyStep.ContinueAfterSignInAsync(idpClient, loginPostResp);
             var callbackResp = await idpClient.GetAsync(callbackPath);
             Assert.True(callbackResp.StatusCode is HttpStatusCode.Redirect or HttpStatusCode.RedirectMethod);
 

@@ -1,0 +1,25 @@
+@page
+@model RoleRadar.Identity.Pages.Account.Manage.IndexModel
+@{
+    ViewData["Title"] = "Account";
+    ViewData["ShowNav"] = true;
+}
+
+<h1>Account</h1>
+
+@if (Model.StatusMessage is not null)
+{
+    <p class="status" role="status">@Model.StatusMessage</p>
+}
+
+<h2>How you sign in</h2>
+<p>@Model.PasskeySummary. A passkey signs you in with one step on your device, with no code afterwards.</p>
+<p>Password and authenticator code. This stays available as a fallback and is how you add your first passkey.</p>
+
+<h2>Change something</h2>
+<p>Changes ask you to have signed in within the last 10 minutes.</p>
+<ul class="manage-nav">
+    <li><a href="/Account/Manage/Passkeys">Passkeys</a></li>
+    <li><a href="/Account/Manage/Password">Password</a></li>
+    <li><a href="/Account/Manage/Authenticator">Authenticator</a></li>
+</ul>

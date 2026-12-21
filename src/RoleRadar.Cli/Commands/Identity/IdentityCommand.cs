@@ -8,6 +8,7 @@ public static class IdentityCommand
     {
         var command = new Command("identity", "Manage RoleRadar identity host and owner credentials.");
         command.Add(CreateOwnerCommand.Create(services));
+        command.Add(RecoverOwnerCommand.Create(services));
         return command;
     }
 }

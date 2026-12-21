@@ -1,0 +1,80 @@
+@page
+@model RoleRadar.Identity.Pages.Account.Manage.PasskeysModel
+@{
+    ViewData["Title"] = "Passkeys";
+    ViewData["ShowNav"] = true;
+}
+
+<h1>Passkeys</h1>
+
+@if (Model.StatusMessage is not null)
+{
+    <p class="status" role="status">@Model.StatusMessage</p>
+}
+
+@if (Model.ErrorMessage is not null)
+{
+    <div class="alert alert-danger" role="alert"><div class="alert-body"><p>@Model.ErrorMessage</p></div></div>
+}
+
+@if (Model.Rows.Count == 0)
+{
+    <p>No passkeys yet.</p>
+}
+else
+{
+    <ul class="passkey-list">
+        @foreach (var row in Model.Rows)
+        {
+            <li class="passkey-item">
+                <div>
+                    <div class="passkey-name">@row.Name</div>
+                    <div class="passkey-meta">Added @row.Added. Last used: @row.LastUsed.</div>
+                </div>
+                <div class="passkey-actions">
+                    <form method="post" action="/Account/Manage/Passkeys?handler=Rename">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="Handle" value="@row.Handle" />
+                        <input type="text" name="Name" maxlength="40" value="@row.Name" aria-label="New name for @row.Name" autocomplete="off" />
+                        <button type="submit" class="button button-secondary">Rename</button>
+                    </form>
+                    <form method="post" action="/Account/Manage/Passkeys?handler=Remove">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="Handle" value="@row.Handle" />
+                        <button type="submit" class="button button-danger">Remove</button>
+                    </form>
+                </div>
+            </li>
+        }
+    </ul>
+}
+
+<h2>Add a passkey</h2>
+@if (Model.Unavailable)
+{
+    <p>Passkeys need the site to be opened by its host name, not by a numeric address. Open it by its host name to add or use a passkey. Password and authenticator code still work.</p>
+}
+else if (Model.AtLimit)
+{
+    <p>@Model.CapExplanation</p>
+}
+else
+{
+    <form method="post" action="/Account/Manage/Passkeys?handler=Add" class="passkey-form" data-passkey-mode="create" data-options="@Model.OptionsJson">
+        @Html.AntiForgeryToken()
+        <div class="form-group">
+            <label for="Name">Name this passkey</label>
+            <input id="Name" name="Name" type="text" maxlength="40" value="@Model.Name" autocomplete="off" />
+        </div>
+        <input type="hidden" name="PasskeyCredentialJson" value="" />
+        <button type="submit" class="button button-primary">Add a passkey</button>
+        <div class="alert alert-danger" role="alert" data-passkey-error hidden></div>
+    </form>
+}
+
+@section Scripts {
+    @if (!Model.Unavailable && !Model.AtLimit)
+    {
+        <script src="/js/passkeys.js"></script>
+    }
+}

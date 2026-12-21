@@ -52,7 +52,10 @@ describe("Insights e2e isolation guard (T050): fictional loopback stub only, nev
 
     // Feature 013 added operability.real-stack.spec.ts; the real-stack project still matches only *real-stack.spec.ts.
     expect(realStack?.testMatch).toEqual(["**/real-stack.spec.ts", "**/*.real-stack.spec.ts"]);
-    expect(chromium?.testIgnore).toEqual(["**/real-stack.spec.ts", "**/*.real-stack.spec.ts"]);
+    // Feature 016 added identity-passkeys.spec.ts: it needs an Identity host that only the .NET lane starts, so it has its
+    // own project and chromium ignores it too.
+    expect(chromium?.testIgnore).toEqual(["**/real-stack.spec.ts", "**/*.real-stack.spec.ts", "**/identity-passkeys.spec.ts"]);
+    expect(projects.find((p) => p.name === "identity-passkeys")?.testMatch).toEqual(["**/identity-passkeys.spec.ts"]);
   });
 
   it("no Insights spec could be picked up by the real-stack project", () => {

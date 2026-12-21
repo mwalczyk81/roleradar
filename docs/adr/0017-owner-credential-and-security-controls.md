@@ -122,3 +122,28 @@ new Client
 - **Good**: Zero hardcoded credentials or seeds; interactive TOTP enrollment ensures verified 2FA setup.
 - **Good**: Rate limiting and lockout prevent brute-force attacks against the single owner account.
 - **Good**: Short 10-minute access tokens and rotating refresh tokens with reuse detection enforce continuous zero-trust security.
+
+## Addendum (2026-12-10, feature 016): the rate limit was not enforced on the Razor Pages, and now is
+
+This is a defect that was already on `main`, found while measuring the request budget of the passkey flows (research R9 in `specs/016-passkeys-account-management`). It is fixed here, with no change to the limit.
+
+**What was documented.** Section 3 above: 10 requests per minute per remote address on the auth endpoints, applied to `/Account/Login`.
+
+**What actually ran.** `src/RoleRadar.Identity/Program.cs` called `app.UseRateLimiter()` before `app.UseRouting()`. The policy is attached to the Razor Pages as endpoint metadata (`MapRazorPages().RequireRateLimiting("auth-rate-limit")`), and the limiter middleware reads that metadata from the selected endpoint. Before `UseRouting()` no endpoint has been selected, so the middleware found no policy and let every request through. Eleven `GET /Account/Login` in a row from one address all returned `200`. With the two calls in the other order the eleventh returns `429`.
+
+**Why the existing test missed it.** `LockoutAndRateLimitingTests` checks that the `auth-rate-limit` policy is registered with 10 permits, a one-minute window and no queue. It never sends a request, so it cannot see that the middleware does not apply the policy. Registration was correct all along.
+
+**The fix.** `UseRouting()` now runs before `UseRateLimiter()`. The limit (10), the window (one minute), the queue (none) and the partition (remote address) are unchanged, and there is no test-only bypass or raised limit. Static files are still served before both, and the policy is attached to the Razor Pages only, so scripts and styles are never limited.
+
+**Enforcement tests.** `IdentityHostWiringContractTests.TheGlobalAuthRateLimit_IsStill10RequestsPerMinutePerAddress` (ten `200`, the eleventh `429`) and `PasskeyFlowRequestBudgetTests.ARequestOver10PerMinute_Is429WithNoSideEffect_AndTheStaticScriptNever` (a correct password sent as the eleventh request is refused with no identity cookie set). Both were run against the old order first and failed with `Expected: TooManyRequests, Actual: OK`.
+
+**`/connect/token` stays without a rate limit, by decision (2026-12-10).** The policy covers Razor Pages only. `/connect/token`, which section 3 also names, is served by the IdentityServer middleware and carries no rate-limit metadata, so it was never limited under either order. It stays that way. Every client of it must send a client secret, and a per-address limit would throttle the web app's own token refreshes, which all arrive from the web server's one address. Read section 3's "applied to `/Account/Login` and `/connect/token`" as applying to the sign-in and account pages only.
+
+**What a refused request gets.** Now that refusals happen, a bare `429` with an empty body would look like a broken page. `RateLimiterOptions.OnRejected` adds `Retry-After` (the seconds from the lease's retry-after metadata) and the plain text "Too many requests. Wait a minute and try again.". The `/Account` security headers are set earlier in the pipeline, so they apply to it too. There is no error page and no stylesheet. Covered by `IdentityHostWiringContractTests.ARejectedRequest_SaysWhenToComeBack_InPlainText_WithTheAccountHeaders`.
+
+## Addendum (2026-12-10, feature 016): the account area, passkeys and recovery
+
+- **The same rate limit covers the new pages.** `auth-rate-limit` (10 requests per minute per remote address) applies to every Razor Page, so the account and passkey pages are inside it. It is unchanged. The scripts and styles are not limited.
+- **Request budget per flow.** The largest flow (adding a passkey after signing in again) takes 7 page requests. `PasskeyFlowRequestBudgetTests` fails if any flow needs more than 8. If one ever does, the pre-decided answer is a second named policy `passkey-rate-limit` (same size, its own counter) on the passkey handlers only, with a further addendum here. The global limit is not raised. It is not built.
+- **Two controls join the list.** A change to any credential needs a sign-in within the last 10 minutes, and `identity recover-owner` is the way back for an owner who has lost every passkey and the authenticator ([ADR 0055](0055-passkeys-on-the-platform-provider.md)).
+- **Correction to section 2, step 6.** `create-owner` prints no QR code and never did. It prints the Base32 secret and the `otpauth://` URI.

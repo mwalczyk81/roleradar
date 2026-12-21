@@ -28,7 +28,7 @@
                 <span class="brand-name">RoleRadar</span>
             </span>
         </div>
-        <h1>Sign in</h1>
+        <h1>@(Model.IsReauth ? "Confirm it is you" : "Sign in")</h1>
 
         @if (!ModelState.IsValid)
         {
@@ -45,10 +45,26 @@
             </div>
         }
 
+        @if (Model.PasskeyOptionsJson is not null && !Model.RequiresTwoFactor)
+        {
+            @* Feature 016: one button, no username. The options go in an attribute (HTML, not script), /js/passkeys.js runs the browser
+               ceremony and posts the result through this form, so the page policy needs no connect-src. *@
+            <form method="post" action="/Account/Login?handler=Passkey" class="passkey-form" data-passkey-mode="get" data-options="@Model.PasskeyOptionsJson">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="ReturnUrl" value="@Model.ReturnUrl" />
+                <input type="hidden" name="Reauth" value="@(Model.IsReauth ? "1" : "")" />
+                <input type="hidden" name="PasskeyCredentialJson" value="" />
+                <button type="submit" class="button button-secondary">Sign in with a passkey</button>
+                <div class="alert alert-danger" role="alert" data-passkey-error hidden></div>
+            </form>
+            <p class="divider">or sign in with your password</p>
+        }
+
         <form method="post">
             @Html.AntiForgeryToken()
             <input type="hidden" name="ReturnUrl" value="@Model.ReturnUrl" />
             <input type="hidden" name="RequiresTwoFactor" value="@(Model.RequiresTwoFactor ? "true" : "false")" />
+            <input type="hidden" name="Reauth" value="@(Model.IsReauth ? "1" : "")" />
 
             @if (!Model.RequiresTwoFactor)
             {
@@ -72,5 +88,9 @@
             }
         </form>
     </div>
+    @if (Model.PasskeyOptionsJson is not null)
+    {
+        <script src="/js/passkeys.js"></script>
+    }
 </body>
 </html>

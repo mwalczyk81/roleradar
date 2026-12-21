@@ -28,6 +28,16 @@ public class IdentityAppDbContext : IdentityDbContext<IdentityUser<Guid>, Identi
     /// <summary>Feature 014 (ADR 0042): codes already accepted, so a reused one-time code is rejected.</summary>
     public DbSet<UsedAuthenticatorCode> UsedAuthenticatorCodes { get; set; } = null!;
 
+    /// <summary>
+    /// Feature 016 (research R11): a context never depends on its caller for the Identity schema version. Without this, a context
+    /// built by hand would fix a version 1 model for the whole process and <c>Migrate</c> would throw against the version 3 snapshot.
+    /// </summary>
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        base.OnConfiguring(optionsBuilder);
+        RoleRadar.Identity.Configuration.IdentityStoreSetup.EnsureStoreChoice(optionsBuilder);
+    }
+
     // IPersistedGrantDbContext
     public DbSet<PersistedGrant> PersistedGrants { get; set; } = null!;
     public DbSet<DeviceFlowCodes> DeviceFlowCodes { get; set; } = null!;

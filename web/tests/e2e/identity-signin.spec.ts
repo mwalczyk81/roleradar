@@ -38,6 +38,23 @@ function dockerAvailable(): boolean {
 const DOCKER = dockerAvailable();
 let baseUrl = "";
 
+/** Docker picks the host port again on every start, so it is read back each time before waiting for /health. */
+async function findPortAndAwaitHealth(): Promise<void> {
+  const mapping = docker(["port", CONTAINER, "8080/tcp"]).split("\n")[0]?.trim() ?? "";
+  const port = mapping.slice(mapping.lastIndexOf(":") + 1);
+  baseUrl = `http://127.0.0.1:${port}`;
+  const deadline = Date.now() + 60_000;
+  for (;;) {
+    try {
+      if ((await fetch(`${baseUrl}/health`)).ok) break;
+    } catch {
+      // not accepting connections yet
+    }
+    if (Date.now() > deadline) throw new Error(`Identity container did not become healthy.\n${docker(["logs", CONTAINER])}`);
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+}
+
 test.describe("Identity sign-in pages (Docker image, real Chromium)", () => {
   test.skip(!DOCKER, "Docker is unavailable, so the Identity image cannot be built or run here.");
 
@@ -55,19 +72,16 @@ test.describe("Identity sign-in pages (Docker image, real Chromium)", () => {
       "-p", "127.0.0.1::8080", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
       IMAGE_TAG,
     ]);
-    const mapping = docker(["port", CONTAINER, "8080/tcp"]).split("\n")[0]?.trim() ?? "";
-    const port = mapping.slice(mapping.lastIndexOf(":") + 1);
-    baseUrl = `http://127.0.0.1:${port}`;
-    const deadline = Date.now() + 60_000;
-    for (;;) {
-      try {
-        if ((await fetch(`${baseUrl}/health`)).ok) break;
-      } catch {
-        // not accepting connections yet
-      }
-      if (Date.now() > deadline) throw new Error(`Identity container did not become healthy.\n${docker(["logs", CONTAINER])}`);
-      await new Promise((resolve) => setTimeout(resolve, 500));
-    }
+    await findPortAndAwaitHealth();
+  });
+
+  // The auth rate limit (10 page requests a minute from one address, ADR 0017) is counted in the host's memory, and these
+  // tests load more pages than that. Each test therefore gets a freshly restarted container, which is what the passkey
+  // specs do too (research R9). No limit change, no bypass and no product setting.
+  test.beforeEach(async ({ browserName: _browserName }, testInfo) => {
+    testInfo.setTimeout(testInfo.timeout + 90_000);
+    docker(["restart", CONTAINER]);
+    await findPortAndAwaitHealth();
   });
 
   test.afterAll(() => {

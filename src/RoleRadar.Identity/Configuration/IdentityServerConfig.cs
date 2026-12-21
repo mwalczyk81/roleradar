@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Threading.RateLimiting;
 using Duende.IdentityServer.Models;
 using Microsoft.AspNetCore.Http;
@@ -10,6 +11,9 @@ namespace RoleRadar.Identity.Configuration;
 public static class IdentityServerConfig
 {
     public const string AuthRateLimitPolicy = "auth-rate-limit";
+
+    /// <summary>The whole body of a refused request.</summary>
+    public const string RateLimitedMessage = "Too many requests. Wait a minute and try again.";
 
     public static IEnumerable<IdentityResource> GetIdentityResources() =>
     [
@@ -110,6 +114,20 @@ public static class IdentityServerConfig
         services.AddRateLimiter(options =>
         {
             options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+            // ADR 0017 addendum: a refusal says when to come back. Plain text, no page and no stylesheet; the account security
+            // headers are already on the response because their middleware runs before the limiter.
+            options.OnRejected = async (context, cancellationToken) =>
+            {
+                var response = context.HttpContext.Response;
+                if (context.Lease.TryGetMetadata(MetadataName.RetryAfter, out var retryAfter))
+                {
+                    response.Headers.RetryAfter = ((long)Math.Ceiling(retryAfter.TotalSeconds)).ToString(CultureInfo.InvariantCulture);
+                }
+
+                response.ContentType = "text/plain; charset=utf-8";
+                await response.WriteAsync(RateLimitedMessage, cancellationToken);
+            };
 
             options.AddPolicy(AuthRateLimitPolicy, httpContext =>
                 RateLimitPartition.GetFixedWindowLimiter(

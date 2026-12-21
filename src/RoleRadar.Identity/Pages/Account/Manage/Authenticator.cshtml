@@ -1,0 +1,35 @@
+@page
+@model RoleRadar.Identity.Pages.Account.Manage.AuthenticatorModel
+@{
+    ViewData["Title"] = "Authenticator";
+    ViewData["ShowNav"] = true;
+}
+
+<h1>Authenticator</h1>
+
+@if (Model.ErrorMessage is not null)
+{
+    <div class="alert alert-danger" role="alert"><div class="alert-body"><p>@Model.ErrorMessage</p></div></div>
+}
+
+@if (Model.Shown is { } shown)
+{
+    <p>Your current authenticator keeps working until you enter a code from the new key below. Leaving this page changes nothing.</p>
+
+    <h2>1. Add the new key to your authenticator app</h2>
+    <p>Type this key into the app:</p>
+    <p><code class="secret" data-authenticator-key>@shown.Key</code></p>
+    <p>Or use this setup link, if your app accepts one:</p>
+    <p><code class="secret" data-enrolment-uri>@shown.EnrolmentUri</code></p>
+
+    <h2>2. Enter the code the app shows</h2>
+    <form method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Candidate" value="@shown.ProtectedField" />
+        <div class="form-group">
+            <label for="Code">6-digit code</label>
+            <input type="text" id="Code" name="Code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+        </div>
+        <button type="submit" class="button button-primary">Replace authenticator</button>
+    </form>
+}

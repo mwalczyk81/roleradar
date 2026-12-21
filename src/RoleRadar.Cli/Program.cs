@@ -149,6 +149,10 @@ public static class Program
         services.AddDbContext<RoleRadar.Identity.Data.IdentityAppDbContext>(options =>
             Microsoft.EntityFrameworkCore.SqliteDbContextOptionsBuilderExtensions.UseSqlite(options, identityConnectionString));
 
+        // Feature 016 (research R11): the context's model reads the Identity store schema from IdentityOptions. The CLI registers
+        // no AddIdentity, so it says so here; create-owner, recover-owner and the demo commands all use this context.
+        RoleRadar.Identity.Configuration.IdentityStoreSetup.AddIdentityStoreOptions(services);
+
         configure?.Invoke(services);
 
         return services.BuildServiceProvider();

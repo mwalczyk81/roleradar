@@ -31,6 +31,7 @@ public sealed class IdentityImageLoginPageTests
         ("/ds/fonts/ibm-plex-sans-latin-wght-normal.woff2", "font/woff2"),
         ("/css/identity.css", "text/css"),
         ("/js/theme.js", "text/javascript"),
+        ("/js/passkeys.js", "text/javascript"), // feature 016: a 404 here is the ADR 0034 ignore-file defect
     ];
 
     [Fact]
@@ -82,6 +83,8 @@ public sealed class IdentityImageLoginPageTests
                 $"run -d --name {containerName} --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m " +
                 $"-v {volumeName}:/data/identity:rw " +
                 "-e ASPNETCORE_URLS=http://0.0.0.0:8080 " +
+                // Feature 016: passkeys need an issuer that is a host name (an IP literal cannot be a relying party), so the button renders.
+                "-e ROLERADAR_IDENTITY_ISSUER_URI=http://identity.localhost:8080 " +
                 "-e ROLERADAR_IDENTITY_DB=\"Data Source=/data/identity/identity.db\" " +
                 "-e ROLERADAR_WEB_CLIENT_SECRET=\"LoginPageWebSecret!2026\" " +
                 "-e ROLERADAR_HEADLESS_CLIENT_SECRET=\"LoginPageHeadlessSecret!2026\" " +
@@ -137,6 +140,9 @@ public sealed class IdentityImageLoginPageTests
             Assert.Contains("name=\"Input.Username\"", body, StringComparison.Ordinal);
             Assert.Contains("name=\"Input.Password\"", body, StringComparison.Ordinal);
             Assert.Contains("__RequestVerificationToken", body, StringComparison.Ordinal);
+            // Feature 016: with a host-name issuer the passkey sign-in button renders, and its script is a static file the image serves.
+            Assert.Contains("data-passkey-mode=\"get\"", body, StringComparison.Ordinal);
+            Assert.Contains("src=\"/js/passkeys.js\"", body, StringComparison.Ordinal);
 
             // 5. 009 US4: the page is themed. Without these files the page builds, reports healthy and renders unstyled
             //    (the same silent failure *.cshtml once had), so every one must answer 200 with the right content type.
@@ -149,6 +155,14 @@ public sealed class IdentityImageLoginPageTests
                     "Check that .dockerignore allows src/RoleRadar.Identity/wwwroot/** and that the kit copy ran in the build.");
                 Assert.StartsWith(contentType, asset.Content.Headers.ContentType?.MediaType ?? string.Empty, StringComparison.OrdinalIgnoreCase);
                 Assert.True((await asset.Content.ReadAsByteArrayAsync()).Length > 0, $"{path} is empty.");
+            }
+
+            // Feature 016 (ADR 0017 addendum): the auth rate limit is enforced on the pages only. Static files are never limited, so the
+            // sign-in script can be fetched more than 10 times in a minute.
+            for (var fetch = 0; fetch < 12; fetch++)
+            {
+                var script = await http.GetAsync("/js/passkeys.js");
+                Assert.Equal(HttpStatusCode.OK, script.StatusCode);
             }
 
             Assert.DoesNotContain("<style", body, StringComparison.OrdinalIgnoreCase);

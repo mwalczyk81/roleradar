@@ -205,3 +205,139 @@ input[type="password"]:focus {
 .alert p {
   margin: 0;
 }
+
+/* Feature 016: the passkey form on the sign-in page and the account area. Kit tokens only. */
+.button-secondary {
+  border-color: var(--ds-border-control);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+.button-secondary:hover {
+  background: var(--ds-bg-subtle);
+}
+
+.passkey-form {
+  margin: 0 0 var(--ds-space-4);
+}
+
+.passkey-form .alert {
+  margin-top: var(--ds-space-3);
+  margin-bottom: 0;
+}
+
+.passkey-form [hidden] {
+  display: none;
+}
+
+.divider {
+  margin: var(--ds-space-4) 0;
+  color: var(--ds-text-secondary);
+  font-size: var(--ds-text-sm);
+  text-align: center;
+}
+
+.manage-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 38rem;
+  padding: var(--ds-space-6);
+  border: var(--ds-border-thin) solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.manage-card h2 {
+  margin: var(--ds-space-6) 0 var(--ds-space-2);
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-text-lg);
+  font-weight: var(--ds-weight-semibold);
+}
+
+.manage-card p {
+  margin: 0 0 var(--ds-space-3);
+  color: var(--ds-text-secondary);
+}
+
+.manage-card .button {
+  width: auto;
+}
+
+.manage-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-3);
+  margin: 0 0 var(--ds-space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.manage-nav a,
+.manage-card a {
+  color: var(--ds-primary);
+}
+
+.status {
+  margin-bottom: var(--ds-space-4);
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-bg-subtle);
+  color: var(--ds-text);
+  font-size: var(--ds-text-sm);
+}
+
+.passkey-list {
+  margin: 0 0 var(--ds-space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.passkey-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-3) 0;
+  border-top: var(--ds-border-thin) solid var(--ds-border);
+}
+
+.passkey-name {
+  font-weight: var(--ds-weight-medium);
+}
+
+.passkey-meta {
+  color: var(--ds-text-secondary);
+  font-size: var(--ds-text-sm);
+}
+
+.passkey-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2);
+}
+
+.passkey-actions form {
+  display: flex;
+  gap: var(--ds-space-2);
+  margin: 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0 var(--ds-space-2);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-bg-subtle);
+  color: var(--ds-text-secondary);
+  font-size: var(--ds-text-sm);
+}
+
+/* Feature 016: an authenticator key or setup link shown as text, long enough to need wrapping. */
+.secret {
+  display: block;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: var(--ds-text-sm);
+  user-select: all;
+}

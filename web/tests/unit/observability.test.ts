@@ -183,6 +183,53 @@ describe("sensitive keys", () => {
   });
 });
 
+// Feature 016 (T008): the mirror of the passkey additions in LogScrubber. Fragments anywhere in the key, challenge and
+// signature exact, and no base64url blob rule.
+describe("passkey keys", () => {
+  it.each([
+    "credential", "credentialId", "credential_id", "passkey", "passkeyName", "assertion", "attestation", "attestationObject",
+    "publicKey", "public-key", "clientData", "clientDataJSON", "authenticatorData", "rawId", "raw_id", "challenge", "Challenge",
+    "signature", "Signature",
+  ])("treats %s as sensitive", (key) => {
+    expect(isSensitiveKey(key)).toBe(true);
+    expect(scrubProps({ [key]: "SENTINEL-VALUE-7f3a" })).toEqual({ [key]: REDACTED });
+  });
+
+  it.each(["subject", "reason", "action", "sign", "challengeTimeoutMs"])("leaves %s alone", (key) => {
+    expect(isSensitiveKey(key)).toBe(false);
+  });
+
+  it("redacts JSON pairs with a passkey key and keeps the others", () => {
+    const input = `{"rawId":"SENTINEL-RAWID","type":"public-key","challenge":"SENTINEL-CHAL","rpId":"localhost","signature":"SENTINEL-SIG","userVerification":"required"}`;
+    const output = scrub(input);
+    for (const secret of ["SENTINEL-RAWID", "SENTINEL-CHAL", "SENTINEL-SIG"]) {
+      expect(output).not.toContain(secret);
+    }
+    for (const kept of ["public-key", "localhost", "required"]) {
+      expect(output).toContain(kept);
+    }
+  });
+
+  it("redacts passkey key=value pairs in free text", () => {
+    for (const [input, secret] of [
+      ["assertion rejected credentialId=SENTINEL-CRED-7f3a for owner", "SENTINEL-CRED-7f3a"],
+      ["rawId=SENTINEL-RAW-7f3a malformed", "SENTINEL-RAW-7f3a"],
+      ["passkey=SENTINEL-PK-7f3a refused", "SENTINEL-PK-7f3a"], // gitleaks:allow (fictional redaction test vector, not a credential)
+    ] as const) {
+      const output = scrub(input);
+      expect(output).not.toContain(secret);
+      expect(output).toContain(REDACTED);
+    }
+  });
+
+  it("has no blob rule: a long id-like value under a harmless key is untouched", () => {
+    const blob = "q83vEjRWVd0b1pYk2w3J-AbCdEfGhIjKlMnOpQrStU";
+    expect(scrub(`{"entityId":"${blob}"}`)).toBe(`{"entityId":"${blob}"}`);
+    expect(scrubProps({ entityId: blob })).toEqual({ entityId: blob });
+    expect(scrub(`lookup of ${blob} took 4 ms`)).toBe(`lookup of ${blob} took 4 ms`);
+  });
+});
+
 describe("resolveLogFormat", () => {
   it.each([
     [undefined, "text"],

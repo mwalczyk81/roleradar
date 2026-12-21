@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import crypto from "node:crypto";
 import { test, expect } from "@playwright/test";
-import { nextUnusedTotpCode } from "./support/totp";
+import { signInThroughIdentity } from "./support/identity-signin";
 
 // Feature 014 US2 (SC-006, ADR 0044), replacing the 013 X-Correlation-ID check: one W3C trace id follows a request across
 // services. This spec only runs inside the isolated real stack (RealStackEndToEndTests, scripts/test-e2e-real.ps1). It
@@ -43,14 +43,7 @@ test.describe("Operability: one trace id across services (014)", () => {
     // Sign in under one trace: the browser sends it to the web and to Identity, and the web's callback forwards it.
     const signIn = newTraceparent();
     await context.setExtraHTTPHeaders({ traceparent: signIn.header });
-    await page.goto(`${baseUrl}/postings`, { waitUntil: "networkidle" });
-    await page.fill('input[name="Input.Username"]', username);
-    await page.fill('input[name="Input.Password"]', password);
-    await page.click('button[type="submit"]:has-text("Sign In")');
-    await expect(page.getByText("6-Digit Authenticator Code")).toBeVisible({ timeout: 10_000 });
-    await page.fill('input[name="TwoFactorInput.Code"]', await nextUnusedTotpCode(totpKey));
-    await page.click('button[type="submit"]:has-text("Verify Code")');
-    await page.waitForURL("**/postings");
+    await signInThroughIdentity(page, `${baseUrl}/postings`, { username, password, totpKey }, (url) => url.pathname === "/postings");
 
     // A failing page request under another trace: the API answers 404 with a problem document carrying this traceId.
     const failing = newTraceparent();

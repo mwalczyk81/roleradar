@@ -68,6 +68,12 @@ public sealed class CreateOwnerSubjectTests
                 provisioned = await provisioning.ProvisionOwnerAsync(Username, Password);
                 totpSecret = provisioned.AuthenticatorKey;
                 Assert.True(await provisioning.VerifyTotpAndActivateAsync(provisioned.UserId, TotpTestCodes.NextUnused(totpSecret)));
+
+                // Feature 016 (FR-008): a first sign-in with no passkey is sent through the one-time "Add a passkey" step. This test is about the
+                // subject claim of the issued token, not that step, so the fixture marks the step as already offered (setup only).
+                var db = scope.ServiceProvider.GetRequiredService<IdentityAppDbContext>();
+                db.UserTokens.Add(new Microsoft.AspNetCore.Identity.IdentityUserToken<Guid> { UserId = provisioned.UserId, LoginProvider = "RoleRadar.Passkeys", Name = "PromptOffered", Value = "true" });
+                await db.SaveChangesAsync();
             }
 
             using var output = new StringWriter();

@@ -36,3 +36,7 @@ The Identity host renders two pages, `/Account/Login` and `/Account/Logout`. Eac
 - A CDN: rejected, it adds a third party to the sign-in page and an origin to every policy.
 - A hard-coded `form-action` origin: rejected, it breaks as soon as the web app's origin changes, which is the failure the derived rule prevents.
 - A separate theme preference on the Identity origin: rejected, see "System colour scheme only".
+
+## Addendum (2026-12-10, feature 016): passkeys under the unchanged policy
+
+The `/Account` policy is the same string as above. The pages now also serve `/js/passkeys.js`, a committed Identity-owned file, under `script-src 'self'`. `connect-src` was considered and not added: the script uses no `fetch`. The page renders the ceremony options into a `data-options` attribute and the script posts the result through a form, which `form-action` already allows. `AccountPagesPolicyArchitectureTests` fails on an inline script, `style=` or `on*=` attribute in an Identity page, on a policy that differs from the one above or gains `connect-src`, `'unsafe-inline'` or `'unsafe-eval'`, and on a `fetch` or other network call in the script.

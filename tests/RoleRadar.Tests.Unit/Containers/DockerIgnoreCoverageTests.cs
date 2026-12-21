@@ -73,6 +73,7 @@ public sealed class DockerIgnoreCoverageTests
     [
         "src/RoleRadar.Identity/wwwroot/css/identity.css",
         "src/RoleRadar.Identity/wwwroot/js/theme.js",
+        "src/RoleRadar.Identity/wwwroot/js/passkeys.js", // feature 016: the one new script (ADR 0034 ignore-file defect cannot recur)
     ];
 
     [Fact]

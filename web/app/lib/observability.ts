@@ -18,16 +18,21 @@ export interface LogRecordInput {
 export const REDACTED = "[redacted]";
 
 const LEVEL_ORDER: Record<LogLevel, number> = { trace: 0, debug: 1, info: 2, warn: 3, error: 4, fatal: 5 };
-const SENSITIVE_FRAGMENTS = ["password", "passphrase", "secret", "token", "authorization", "cookie"];
+// Feature 016: mirrors LogScrubber. Passkey and WebAuthn ceremony material is never logged; there is no base64url blob rule.
+const SENSITIVE_FRAGMENTS = [
+  "password", "passphrase", "secret", "token", "authorization", "cookie",
+  "credential", "passkey", "assertion", "attestation", "publickey", "clientdata", "authenticatordata", "rawid",
+];
 const SENSITIVE_EXACT = new Set([
   "otp", "totp", "code", "body", "content", "appendedtext", "notebody", "state", "nonce", "codechallenge", "codeverifier",
+  "challenge", "signature",
 ]);
 
 const AUTH_CREDENTIAL = /\b(Bearer|Basic)\s+[^\s"',;]+/gi;
 const JWT = /eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*/g;
 const MONGO_USER_INFO = /(mongodb(?:\+srv)?:\/\/)[^@/\s]+@/gi;
 const QUERY_STRING = /(?<=[A-Za-z0-9/._%-])\?[^\s"'<>]*=[^\s"'<>]*/g;
-const SENSITIVE_PAIR = /\b([A-Za-z_-]*(?:password|passphrase|secret|token|authorization|cookie)[A-Za-z_-]*|otp|totp|code)=[^\s&"',;]+/gi;
+const SENSITIVE_PAIR = /\b([A-Za-z_-]*(?:password|passphrase|secret|token|authorization|cookie|credential|passkey|assertion|attestation|public[-_]?key|client[-_]?data|authenticator[-_]?data|raw[-_]?id)[A-Za-z_-]*|otp|totp|code|challenge|signature)=[^\s&"',;]+/gi;
 const JSON_PAIR = /"([A-Za-z_][A-Za-z0-9_-]*)"(\s*:\s*)"(?:[^"\\]|\\.)*"/g;
 
 /** True for keys whose values are never logged (case, '-' and '_' ignored). */

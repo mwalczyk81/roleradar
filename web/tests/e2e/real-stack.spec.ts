@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { nextUnusedTotpCode } from "./support/totp";
+import { signInThroughIdentity } from "./support/identity-signin";
 
 test.describe("Real-Stack End-to-End User Journey (T062)", () => {
   const baseUrl = process.env.E2E_BASE_URL;
@@ -18,24 +18,8 @@ test.describe("Real-Stack End-to-End User Journey (T062)", () => {
       );
     }
 
-    // 1. Visit /postings without session -> redirect to Identity login
-    await page.goto(`${baseUrl}/postings`, { waitUntil: "networkidle" });
-    await expect(page.locator("h1")).toContainText("Sign in", { timeout: 15000 });
-
-    // 2. Submit primary credentials (username + password)
-    await page.fill('input[name="Input.Username"]', username);
-    await page.fill('input[name="Input.Password"]', password);
-    await page.click('button[type="submit"]:has-text("Sign In")');
-
-    // 3. Challenge with TOTP 2FA
-    await expect(page.getByText("6-Digit Authenticator Code")).toBeVisible({ timeout: 10000 });
-    // The identity host rejects a code it already accepted, so take one that was not handed out before (ADR 0042).
-    const totpCode = await nextUnusedTotpCode(totpKey);
-    await page.fill('input[name="TwoFactorInput.Code"]', totpCode);
-    await page.click('button[type="submit"]:has-text("Verify Code")');
-
-    // 4. Land on authenticated /postings
-    await page.waitForURL("**/postings");
+    // 1 to 4. Visit /postings without a session, sign in with password and code, land on /postings.
+    await signInThroughIdentity(page, `${baseUrl}/postings`, { username, password, totpKey }, (url) => url.pathname === "/postings");
     await expect(page.locator("h1")).toContainText("Job Postings");
     await expect(page.getByText("Senior Cloud Architect")).toBeVisible();
     await expect(page.getByText("Staff Platform Engineer")).toBeVisible();
