@@ -62,6 +62,7 @@ Ids like `RR-82` are item numbers from the owner's private backlog. They are kep
 | [ADR-0054](./0054-aspire-17-apphost-migration.md) | Aspire 17 AppHost Migration | Accepted | `015-observability` |
 | [ADR-0055](./0055-passkeys-on-the-platform-provider.md) | Passkeys and Account Management on the Platform Provider | Accepted | `016-passkeys-account-management` |
 | [ADR-0056](./0056-dotnet-10-0-16-security-fix-release-age-waiver.md) | .NET 10.0.16 Security Fix and the Release-Age Waiver | Accepted | `fix/dotnet-10.0.16` |
+| [ADR-0057](./0057-yamldotnet-18-1-2-security-fix-release-age-waiver.md) | YamlDotNet 18.1.2 Security Fix and the Release-Age Waiver | Accepted | `fix/yamldotnet-18.1.2` |
 
 ## P4 outcomes
 
