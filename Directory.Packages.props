@@ -20,8 +20,8 @@
     <PackageVersion Include="Aspire.Hosting.Orchestration.win-x64" Version="17.0.0" />
     <PackageVersion Include="Aspire.Hosting.JavaScript" Version="17.0.0" />
     <PackageVersion Include="Aspire.Hosting.MongoDB" Version="17.0.0" />
-    <!-- The AppHost reads its Mongo tag from deploy/docker-compose.yml with this (ADR 0040). Same version Aspire.Hosting already brings in. -->
-    <PackageVersion Include="YamlDotNet" Version="18.1.0" />
+    <!-- The AppHost reads its Mongo tag from deploy/docker-compose.yml with this (ADR 0040). Aspire.Hosting asks for 18.1.0; pinned above it to the GHSA-r5w3-c3gf-w53h fix, ADR 0057. -->
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
     <PackageVersion Include="Duende.IdentityServer" Version="8.0.11" />
     <PackageVersion Include="Duende.IdentityServer.AspNetIdentity" Version="8.0.11" />
     <PackageVersion Include="Duende.IdentityServer.EntityFramework" Version="8.0.11" />
