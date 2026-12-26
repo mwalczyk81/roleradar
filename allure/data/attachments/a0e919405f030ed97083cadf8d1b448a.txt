@@ -1,0 +1,11 @@
+2026-12-26T08:31:26.700Z info web [fc418011f01e3ff9c1257d9ad3bb6fc5] GET /no-such-route responded 404 method=GET path=/no-such-route status=404 durationMs=12.539
+2026-12-26T08:31:26.736Z info web [99232b1803cfc564e96d26e735b4ffbe] GET /assets/entry.client-D33-cxBF.js responded 200 method=GET path=/assets/entry.client-D33-cxBF.js status=200 durationMs=23.947
+2026-12-26T08:31:26.737Z info web [8126baaad7eb1eeead6947f7c145c977] GET /assets/tokens-DXOBllYG.css responded 200 method=GET path=/assets/tokens-DXOBllYG.css status=200 durationMs=10.148
+2026-12-26T08:31:26.737Z info web [e689e0b658ba4b0150a667ddd39737b7] GET /assets/bundle-DDsKLIgq.css responded 200 method=GET path=/assets/bundle-DDsKLIgq.css status=200 durationMs=9.697
+2026-12-26T08:31:26.737Z info web [96c110855a052b87e398625e902ddc53] GET /assets/app-Bs9iUZ2J.css responded 200 method=GET path=/assets/app-Bs9iUZ2J.css status=200 durationMs=9.326
+2026-12-26T08:31:26.741Z info web [1bb544fe29e654a30634b0689427d777] GET /assets/rolldown-runtime-BLXQ4ufn.js responded 200 method=GET path=/assets/rolldown-runtime-BLXQ4ufn.js status=200 durationMs=11.849
+2026-12-26T08:31:26.748Z info web [c50c6bda260181c35f713d78170ea2dc] GET /assets/chunk-Z7SQORRT-wimH1EVV.js responded 200 method=GET path=/assets/chunk-Z7SQORRT-wimH1EVV.js status=200 durationMs=13.129
+2026-12-26T08:31:26.748Z info web [b6926bdab5d93e44275d2248a3bd2e62] GET /assets/jsx-runtime-DsDUoChv.js responded 200 method=GET path=/assets/jsx-runtime-DsDUoChv.js status=200 durationMs=8.395
+2026-12-26T08:31:26.754Z info web [235233c9d12799025e2660b4dcc5654a] GET /assets/root-BPJZEq0G.js responded 200 method=GET path=/assets/root-BPJZEq0G.js status=200 durationMs=13.283
+2026-12-26T08:31:26.757Z info web [0d0bc05b10d95ee5b299935e91c96067] GET /assets/use-theme-CVVeoeEL.js responded 200 method=GET path=/assets/use-theme-CVVeoeEL.js status=200 durationMs=12.92
+2026-12-26T08:31:26.829Z info web [8a3aa6c8033d3e8d6bd07dc518495ee1] GET /__manifest responded 200 method=GET path=/__manifest status=200 durationMs=1.292

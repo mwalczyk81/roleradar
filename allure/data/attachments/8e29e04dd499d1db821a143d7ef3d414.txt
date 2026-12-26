@@ -1,0 +1,12 @@
+2026-12-26T08:21:53.618Z info web [0b9345e7ceac548e0af9b79ff0f92c69] GET /auth/logout responded 200 method=GET path=/auth/logout status=200 durationMs=6.526
+2026-12-26T08:21:53.631Z info web [ec4153527db6d4b69c7a281ba413268b] GET /assets/entry.client-D33-cxBF.js responded 200 method=GET path=/assets/entry.client-D33-cxBF.js status=200 durationMs=2.334
+2026-12-26T08:21:53.642Z info web [b7836f86d246b4b85f425475f1e5e6f9] GET /assets/rolldown-runtime-BLXQ4ufn.js responded 200 method=GET path=/assets/rolldown-runtime-BLXQ4ufn.js status=200 durationMs=6.221
+2026-12-26T08:21:53.643Z info web [8d190671c2aea27852e2743af6a49acd] GET /assets/tokens-DXOBllYG.css responded 200 method=GET path=/assets/tokens-DXOBllYG.css status=200 durationMs=4.775
+2026-12-26T08:21:53.643Z info web [79edae34a3e8b08dd31dd4122e78e6bd] GET /assets/bundle-DDsKLIgq.css responded 200 method=GET path=/assets/bundle-DDsKLIgq.css status=200 durationMs=4.644
+2026-12-26T08:21:53.643Z info web [7303538a0375b8de17d7e2cf5849e899] GET /assets/jsx-runtime-DsDUoChv.js responded 200 method=GET path=/assets/jsx-runtime-DsDUoChv.js status=200 durationMs=4.504
+2026-12-26T08:21:53.644Z info web [7a90b3233c27ddc0809aa78c596e79cb] GET /assets/app-Bs9iUZ2J.css responded 200 method=GET path=/assets/app-Bs9iUZ2J.css status=200 durationMs=4.375
+2026-12-26T08:21:53.645Z info web [6899da78452035eeb0930f3a5f899154] GET /assets/chunk-Z7SQORRT-wimH1EVV.js responded 200 method=GET path=/assets/chunk-Z7SQORRT-wimH1EVV.js status=200 durationMs=5.033
+2026-12-26T08:21:53.648Z info web [b8b94087329067cab0f4bb966c6a43dc] GET /assets/root-BPJZEq0G.js responded 200 method=GET path=/assets/root-BPJZEq0G.js status=200 durationMs=3.67
+2026-12-26T08:21:53.648Z info web [bf40f168cb56f89ee56f4522df30e1e2] GET /assets/auth.logout-DTq7fASh.js responded 200 method=GET path=/assets/auth.logout-DTq7fASh.js status=200 durationMs=1.556
+2026-12-26T08:21:53.650Z info web [aa747f8b1afe655ae857bcb144df9b6c] GET /assets/use-theme-CVVeoeEL.js responded 200 method=GET path=/assets/use-theme-CVVeoeEL.js status=200 durationMs=3.82
+2026-12-26T08:21:53.704Z info web [96488ec6fbf9470b89ebf1c8ba65cb90] GET /__manifest responded 200 method=GET path=/__manifest status=200 durationMs=1.493

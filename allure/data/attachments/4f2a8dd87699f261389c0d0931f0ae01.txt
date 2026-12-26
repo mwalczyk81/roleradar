@@ -1,0 +1,11 @@
+2026-12-26T08:26:39.044Z info web [adc71f7ece2e7613bfab31b8eda5bb38] GET /no-such-route responded 404 method=GET path=/no-such-route status=404 durationMs=11.187
+2026-12-26T08:26:39.065Z info web [d3af15cd329a974f9975baf09679a8a9] GET /assets/entry.client-D33-cxBF.js responded 200 method=GET path=/assets/entry.client-D33-cxBF.js status=200 durationMs=9.141
+2026-12-26T08:26:39.068Z info web [ee495d9e1865acf6b245d488b6805c39] GET /assets/app-Bs9iUZ2J.css responded 200 method=GET path=/assets/app-Bs9iUZ2J.css status=200 durationMs=6.345
+2026-12-26T08:26:39.068Z info web [f126d55b9ed5ff2042840c5a6bf41f6f] GET /assets/tokens-DXOBllYG.css responded 200 method=GET path=/assets/tokens-DXOBllYG.css status=200 durationMs=6.098
+2026-12-26T08:26:39.069Z info web [e81393e029a9b79f87d3a28ca8b4500d] GET /assets/bundle-DDsKLIgq.css responded 200 method=GET path=/assets/bundle-DDsKLIgq.css status=200 durationMs=6
+2026-12-26T08:26:39.071Z info web [32660d4b0bb392193444581b533a0ed9] GET /assets/rolldown-runtime-BLXQ4ufn.js responded 200 method=GET path=/assets/rolldown-runtime-BLXQ4ufn.js status=200 durationMs=6.601
+2026-12-26T08:26:39.072Z info web [76df0db87993a09c95354f34320221bd] GET /assets/jsx-runtime-DsDUoChv.js responded 200 method=GET path=/assets/jsx-runtime-DsDUoChv.js status=200 durationMs=5.58
+2026-12-26T08:26:39.074Z info web [1c319f6ea5a59e84b1fc2a101a18861c] GET /assets/chunk-Z7SQORRT-wimH1EVV.js responded 200 method=GET path=/assets/chunk-Z7SQORRT-wimH1EVV.js status=200 durationMs=8
+2026-12-26T08:26:39.075Z info web [1917ea5a45bab4d46ec54e642fe6ec09] GET /assets/root-BPJZEq0G.js responded 200 method=GET path=/assets/root-BPJZEq0G.js status=200 durationMs=5.13
+2026-12-26T08:26:39.075Z info web [4c9607593168148960c8663ab96867d1] GET /assets/use-theme-CVVeoeEL.js responded 200 method=GET path=/assets/use-theme-CVVeoeEL.js status=200 durationMs=5.015
+2026-12-26T08:26:39.129Z info web [c95b159bfbc415e78cc3997ca438dba6] GET /__manifest responded 200 method=GET path=/__manifest status=200 durationMs=1.531

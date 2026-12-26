@@ -1,0 +1,11 @@
+2026-12-26T08:16:36.254Z info web [cc140b722190f50d9842d4ebbe837e0e] GET /no-such-route responded 404 method=GET path=/no-such-route status=404 durationMs=12.545
+2026-12-26T08:16:36.275Z info web [40da761b9678be1685666aa732173c42] GET /assets/entry.client-D33-cxBF.js responded 200 method=GET path=/assets/entry.client-D33-cxBF.js status=200 durationMs=9.038
+2026-12-26T08:16:36.278Z info web [6033036a07561436e4b93b076fce4518] GET /assets/app-Bs9iUZ2J.css responded 200 method=GET path=/assets/app-Bs9iUZ2J.css status=200 durationMs=6.679
+2026-12-26T08:16:36.278Z info web [65c1665cb028ecdc5fbe551474fa1d36] GET /assets/tokens-DXOBllYG.css responded 200 method=GET path=/assets/tokens-DXOBllYG.css status=200 durationMs=6.368
+2026-12-26T08:16:36.279Z info web [170a9d3aad00c53a29059126fe8a3ef5] GET /assets/bundle-DDsKLIgq.css responded 200 method=GET path=/assets/bundle-DDsKLIgq.css status=200 durationMs=6.343
+2026-12-26T08:16:36.281Z info web [ffe7bf6208ab75106e1ecd32b69c1fa0] GET /assets/rolldown-runtime-BLXQ4ufn.js responded 200 method=GET path=/assets/rolldown-runtime-BLXQ4ufn.js status=200 durationMs=6.656
+2026-12-26T08:16:36.283Z info web [8e0d2e155eed7b0bfb27c657ffbe54b4] GET /assets/jsx-runtime-DsDUoChv.js responded 200 method=GET path=/assets/jsx-runtime-DsDUoChv.js status=200 durationMs=7.014
+2026-12-26T08:16:36.284Z info web [33515bd0db8d1b78e8c784004cbc54ff] GET /assets/chunk-Z7SQORRT-wimH1EVV.js responded 200 method=GET path=/assets/chunk-Z7SQORRT-wimH1EVV.js status=200 durationMs=7.871
+2026-12-26T08:16:36.284Z info web [989e0fc7d2671a610cd3008c4b6ebb2b] GET /assets/root-BPJZEq0G.js responded 200 method=GET path=/assets/root-BPJZEq0G.js status=200 durationMs=4.351
+2026-12-26T08:16:36.285Z info web [803f42f4f8ade684096b08e3a0b156a2] GET /assets/use-theme-CVVeoeEL.js responded 200 method=GET path=/assets/use-theme-CVVeoeEL.js status=200 durationMs=4.166
+2026-12-26T08:16:36.339Z info web [8bbb429dee5cfd8f2f93fe9409348191] GET /__manifest responded 200 method=GET path=/__manifest status=200 durationMs=1.503
