@@ -33,6 +33,18 @@ updates:
       # (#120) while the same lane passed locally on Windows and on main.
       - dependency-name: "System.CommandLine"
         update-types: ["version-update:semver-major"]
+      # ModelContextProtocol 2.5.0 needs Microsoft.Extensions 11.0.1 on .NET 10 too, so it pulls the .NET 11 line in through
+      # the central pins (#160). Remove with the .NET 11 entries above. Patches of 2.4 still arrive.
+      - dependency-name: "ModelContextProtocol"
+        update-types: ["version-update:semver-minor"]
+      # Duende 8.1.0 adds columns to the operational and configuration stores, so it needs an EF migration on the identity
+      # database: a deliberate change, not a bump. Patches of 8.0 still arrive. Remove when the migration ships.
+      - dependency-name: "Duende.IdentityServer*"
+        update-types: ["version-update:semver-minor"]
+      # Dependabot cannot make a passing Aspire bump: it leaves the per-platform Dashboard and Orchestration pins and the
+      # AppHost lock files behind (#160), and one Aspire package fails the whole group. Bump all twelve by hand (ADR 0054).
+      - dependency-name: "Aspire.*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
 
   # Digest bumps are not minor/patch updates, so a minor/patch group never matches them.
   # Group everything per ecosystem and let CI (image build + smoke test) judge the result.
