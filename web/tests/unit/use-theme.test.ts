@@ -4,14 +4,19 @@ import { useTheme } from "../../app/lib/use-theme.js";
 
 describe("useTheme hook", () => {
   const originalCookie = document.cookie;
+  const originalMatchMedia = window.matchMedia;
 
   beforeEach(() => {
+    // jsdom 31.3 implements matchMedia and reports a light system. Start without one so the fallbacks below are what is
+    // tested; the tests about the system scheme install their own.
+    window.matchMedia = undefined as unknown as typeof window.matchMedia;
     document.documentElement.removeAttribute("data-theme");
     document.cookie = "roleradar_theme=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
   });
 
   afterEach(() => {
     document.cookie = originalCookie;
+    window.matchMedia = originalMatchMedia;
     vi.restoreAllMocks();
   });
 
