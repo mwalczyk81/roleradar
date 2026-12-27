@@ -4,15 +4,13 @@
     "net10.0": {
       "Duende.IdentityServer": {
         "type": "Direct",
-        "requested": "[8.1.0, )",
-        "resolved": "8.1.0",
-        "contentHash": "Ft75mrS7Zsxu26xwoPV5gJQIVIoM/nrEf8e9P7IVYqHkSxpsrDz9/CkUT7hhs9is+8TJjbNwPkLS5+WlHJmqGQ==",
+        "requested": "[8.0.12, )",
+        "resolved": "8.0.12",
+        "contentHash": "MK/f6nIIxu3Ea/MNz3b3lRJHAXhOwQ03R0wgIu3DCdqqB0vajJTFanwjVSHW4NKQfxNJeJ/JxIzgvJ5DYkUHlQ==",
         "dependencies": {
-          "Duende.IdentityServer.Storage": "8.1.0",
-          "Duende.Private.Licensing": "2.0.3",
-          "Duende.Storage": "2.0.0",
-          "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.14",
-          "Microsoft.AspNetCore.Authentication.OpenIdConnect": "10.0.14",
+          "Duende.IdentityServer.Storage": "8.0.12",
+          "Duende.Private.Licensing": "2.0.1",
+          "Microsoft.AspNetCore.Authentication.OpenIdConnect": "10.0.13",
           "Microsoft.Extensions.Caching.Hybrid": "10.0.0",
           "Microsoft.IdentityModel.Tokens.Saml": "8.19.2",
           "Microsoft.IdentityModel.Xml": "8.19.2"
@@ -20,21 +18,21 @@
       },
       "Duende.IdentityServer.AspNetIdentity": {
         "type": "Direct",
-        "requested": "[8.1.0, )",
-        "resolved": "8.1.0",
-        "contentHash": "BfCCaTn/tS+AOSi7fh4VBgt+5etysr6JLw/sZJo8X5Dv1A9Q6srnM+ggAXHPpf/kvaTjY295Nf3FpBrvI1slBQ==",
+        "requested": "[8.0.12, )",
+        "resolved": "8.0.12",
+        "contentHash": "U02jLF+ETcdDEe377Td63d9R3sFjQIZT1KNThPSkyPnsYDiiG807Q9JRekdQG6kSdHwOTFoXVoUDGpohDEZDOw==",
         "dependencies": {
-          "Duende.IdentityServer": "8.1.0"
+          "Duende.IdentityServer": "8.0.12"
         }
       },
       "Duende.IdentityServer.EntityFramework": {
         "type": "Direct",
-        "requested": "[8.1.0, )",
-        "resolved": "8.1.0",
-        "contentHash": "H9kr7D5b2f7p9X/nfJZpfY5KNNQOJG70I90ASQ6impw7bunM88eNe+zdJqTGV+Bv6+EYORpsWHts/4+WTR1A1g==",
+        "requested": "[8.0.12, )",
+        "resolved": "8.0.12",
+        "contentHash": "U8+a7egYoQRdGUKpP1k44XNaD5HdvUGQ9wG49/isHdIVBWjI87ihIQmGqryGEP71Yl6xV2lNwODu+yzLQHdjAA==",
         "dependencies": {
-          "Duende.IdentityServer": "8.1.0",
-          "Duende.IdentityServer.EntityFramework.Storage": "8.1.0"
+          "Duende.IdentityServer": "8.0.12",
+          "Duende.IdentityServer.EntityFramework.Storage": "8.0.12"
         }
       },
       "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
@@ -97,34 +95,28 @@
       },
       "Duende.IdentityServer.EntityFramework.Storage": {
         "type": "Transitive",
-        "resolved": "8.1.0",
-        "contentHash": "6BPxvsHDWH/cxNY/Lvrk3Vp/66q6wXQo4zGu4tTNG3geqtcjFIN9ZBvXrg+2lonOCnzZg4ZESxbo/xKwfSaRmA==",
+        "resolved": "8.0.12",
+        "contentHash": "w7SZNUL+2WdvrvYsRwRLOQfwrx3oQXNAf+U/q8AC3bYhMYpyVnm+/qUzg8WYiCC2fvYa99G0jiTxH5DAzV4uIQ==",
         "dependencies": {
-          "Duende.IdentityServer.Storage": "8.1.0",
+          "Duende.IdentityServer.Storage": "8.0.12",
           "Microsoft.EntityFrameworkCore.Relational": "10.0.7"
         }
       },
       "Duende.IdentityServer.Storage": {
         "type": "Transitive",
-        "resolved": "8.1.0",
-        "contentHash": "h3wYz1M9TVWJaL8glDOnzQeX7Gw+AUDQVtKl7C91bqI8rSDg6SD+AeRXb7R7uO83VnVUxSqbv3pWpNzMqj789Q==",
+        "resolved": "8.0.12",
+        "contentHash": "ByYBzLeGuNCUAv1zuXCoFcc6CXsW29FC2UNX5kUFI1Jyp6jxto6+MzLu7J7b/SDRYV3NPRNF+MqSUceKBu/jYg==",
         "dependencies": {
           "Duende.IdentityModel": "8.1.0"
         }
       },
       "Duende.Private.Licensing": {
         "type": "Transitive",
-        "resolved": "2.0.3",
-        "contentHash": "paw1Hlm5fdkKJ4k/kYfHbk6c4UAPCHUABMqB0AOkdGocgrxmngaq1v7H3TVBd8+yVf3qn3Rd4TA6oCKNocfQbg==",
+        "resolved": "2.0.1",
+        "contentHash": "LvMwb+uFt3IZZGI3nlJ0GmGEcs6dECCQhja13ycG8W3rdfmfxCGpke+xUuucmUwogIKJjyIkvk0vnTxeoeeBVQ==",
         "dependencies": {
-          "Microsoft.OpenApi": "2.7.5",
           "System.IdentityModel.Tokens.Jwt": "8.18.0"
         }
-      },
-      "Duende.Storage": {
-        "type": "Transitive",
-        "resolved": "2.0.0",
-        "contentHash": "fTZd0uhiQKCsC034TG9Mcf6FxGZ2zrci6YF0mOcKmt/ApC0ku0h8PEeVVTPPF2UDhmunrvL4hQjkbMLMrZpVpw=="
       },
       "Humanizer.Core": {
         "type": "Transitive",
@@ -133,8 +125,8 @@
       },
       "Microsoft.AspNetCore.Authentication.OpenIdConnect": {
         "type": "Transitive",
-        "resolved": "10.0.14",
-        "contentHash": "W5g9xaWjPudw7GNwxCqP9uLxpwE1+LkRf4f8i0aF6Ga1AY3qU2UvBa4+41Opz15sO5oTCLwYYXcvb477Ry8NZQ==",
+        "resolved": "10.0.13",
+        "contentHash": "dlyqhtVS6t6IeVvpxV8RuTQzrAFedkKbDoIbKbwjSmTimR4X/OxKvt+jwKLk8Qw/lqvoSQUl8iHLCO9CUCCH8A==",
         "dependencies": {
           "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.19.2"
         }
@@ -324,11 +316,6 @@
           "Microsoft.IdentityModel.Tokens": "8.19.2"
         }
       },
-      "Microsoft.OpenApi": {
-        "type": "Transitive",
-        "resolved": "2.7.5",
-        "contentHash": "0FA67RSnRM4tcBKqiqVu/HPdZ9+QOKbmeRjxRUGTCjPU4C0bmUhd97Dso7Yild5P7nOV6GxJ2xrK0Kv/O9xp0w=="
-      },
       "Microsoft.VisualStudio.SolutionPersistence": {
         "type": "Transitive",
         "resolved": "1.0.52",
@@ -466,15 +453,6 @@
           "OpenTelemetry": "[1.22.0, )",
           "OpenTelemetry.Exporter.OpenTelemetryProtocol": "[1.22.0, )",
           "OpenTelemetry.Extensions.Hosting": "[1.22.0, )"
-        }
-      },
-      "Microsoft.AspNetCore.Authentication.JwtBearer": {
-        "type": "CentralTransitive",
-        "requested": "[10.0.16, )",
-        "resolved": "10.0.16",
-        "contentHash": "eN8Y/Vybokgsl0kP1EwfknaAqyb/0AH2W9bJmk1jrhxh1z+q0iTi7vV/qMJOZFKU+YqaaVhpLFw7pEaGja0jGQ==",
-        "dependencies": {
-          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.19.2"
         }
       },
       "Microsoft.Bcl.Cryptography": {
