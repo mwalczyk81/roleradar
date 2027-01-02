@@ -1,0 +1,6 @@
+2027-01-02T08:56:09.145Z info web [49261d22ba5c10469548a12e0235fbe9] GET /service-unavailable responded 200 method=GET path=/service-unavailable status=200 durationMs=3.694
+2027-01-02T08:56:09.157Z info web [9200246487a1b98d732242d03f441142] GET /assets/tokens-DXOBllYG.css responded 200 method=GET path=/assets/tokens-DXOBllYG.css status=200 durationMs=3.271
+2027-01-02T08:56:09.159Z info web [4a16262027d3343615c9a99cca929ccf] GET /assets/bundle-DDsKLIgq.css responded 200 method=GET path=/assets/bundle-DDsKLIgq.css status=200 durationMs=2.54
+2027-01-02T08:56:09.159Z info web [b22da4ec0e7e68292afec4d0a97049ad] GET /assets/app-Bs9iUZ2J.css responded 200 method=GET path=/assets/app-Bs9iUZ2J.css status=200 durationMs=1.41
+2027-01-02T08:56:09.168Z info web [d458caf2332ebc271c252b5b3ef6b163] GET /assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2 responded 200 method=GET path=/assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2 status=200 durationMs=1.413
+2027-01-02T08:56:09.168Z info web [23a48b42f1a6da69a69a0278cb006974] GET /assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2 responded 200 method=GET path=/assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2 status=200 durationMs=2.113

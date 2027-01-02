@@ -1,0 +1,14 @@
+2027-01-02T09:03:20.685Z info web [34486c10ebe8f5ca8960399e676c2c67] GET /not-authorized responded 200 method=GET path=/not-authorized status=200 durationMs=5.129
+2027-01-02T09:03:20.707Z info web [27256ff1e5a955c4d034005d09c6f79d] GET /assets/tokens-DXOBllYG.css responded 200 method=GET path=/assets/tokens-DXOBllYG.css status=200 durationMs=5.405
+2027-01-02T09:03:20.707Z info web [5358cddd745d125ec013cc63111a4335] GET /assets/bundle-DDsKLIgq.css responded 200 method=GET path=/assets/bundle-DDsKLIgq.css status=200 durationMs=5.161
+2027-01-02T09:03:20.714Z info web [7995a4236a622b802ec1f034aa958961] GET /assets/entry.client-DcIEnRvx.js responded 200 method=GET path=/assets/entry.client-DcIEnRvx.js status=200 durationMs=14.668
+2027-01-02T09:03:20.714Z info web [c90800e1fb7e427ec952a1fb0d724d83] GET /assets/app-Bs9iUZ2J.css responded 200 method=GET path=/assets/app-Bs9iUZ2J.css status=200 durationMs=10.302
+2027-01-02T09:03:20.717Z info web [3fa7c466f2a89665d0bf29eb9e96f4c1] GET /assets/rolldown-runtime-BLXQ4ufn.js responded 200 method=GET path=/assets/rolldown-runtime-BLXQ4ufn.js status=200 durationMs=11.663
+2027-01-02T09:03:20.720Z info web [2482329837b8f9e85cffeede653c9304] GET /assets/chunk-RDDDY3DX-PsS0PS41.js responded 200 method=GET path=/assets/chunk-RDDDY3DX-PsS0PS41.js status=200 durationMs=13.204
+2027-01-02T09:03:20.720Z info web [86f7a9f748e22fbff645c8b360f985bc] GET /assets/jsx-runtime-gGIMCLGM.js responded 200 method=GET path=/assets/jsx-runtime-gGIMCLGM.js status=200 durationMs=6.544
+2027-01-02T09:03:20.721Z info web [f11bacbf3749cceb4d3f91f286f975da] GET /assets/root-Dl9Corfo.js responded 200 method=GET path=/assets/root-Dl9Corfo.js status=200 durationMs=5.728
+2027-01-02T09:03:20.722Z info web [c14091396e30fa3fd1029c6e02a715d0] GET /assets/use-theme-CcpyZz83.js responded 200 method=GET path=/assets/use-theme-CcpyZz83.js status=200 durationMs=5.658
+2027-01-02T09:03:20.722Z info web [883b9305d12a37205154490da52fbcff] GET /assets/not-authorized-z-VCgx01.js responded 200 method=GET path=/assets/not-authorized-z-VCgx01.js status=200 durationMs=5.509
+2027-01-02T09:03:20.723Z info web [5fea8d921ad96cf12bf954f6fe6c6b78] GET /assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2 responded 200 method=GET path=/assets/ibm-plex-sans-latin-wght-normal-IvpUvPa2.woff2 status=200 durationMs=4.77
+2027-01-02T09:03:20.723Z info web [bfa68726e2f8ebe4fea414bd5f842576] GET /assets/ui-z_qBR0dk.js responded 200 method=GET path=/assets/ui-z_qBR0dk.js status=200 durationMs=2.47
+2027-01-02T09:03:20.724Z info web [d122e90f9c4909a8dd6e3cc94f00c546] GET /assets/createLucideIcon-Cuz0XGCk.js responded 200 method=GET path=/assets/createLucideIcon-Cuz0XGCk.js status=200 durationMs=1.653

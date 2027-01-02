@@ -1,0 +1,10 @@
+Error: No route matches URL "/no-such-route"
+    at getInternalRouterError ([path]/chunk-RDDDY3DX.mjs:5647:5)
+    at Object.query ([path]/chunk-RDDDY3DX.mjs:3642:19)
+    at handleDocumentRequest ([path]/chunk-F3O3SGS4.mjs:1449:38)
+    at requestHandler ([path]/chunk-F3O3SGS4.mjs:1306:24)
+    at requestHandler ([path]/chunk-F3O3SGS4.mjs:1362:12)
+    at [path]/index.mjs:739:14
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at [path]/server.ts:261:11
+    at Server.<anonymous> ([path]/server.ts:236:5)
